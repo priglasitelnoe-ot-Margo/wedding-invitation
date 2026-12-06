@@ -175,39 +175,31 @@ section{position:relative}
 .opening-content>.opening-sub{animation-delay:.45s}
 .opening-content>.enter{animation-delay:.6s}
 
-/* Көлемді 3D неке жүзіктері: камераға жақыннан келіп, есімдердің жанына орналасады */
+/* Кинематографиялық 3D неке жүзіктері */
 .opening-ornament{display:none!important}
-.opening-content{width:min(900px,94vw);display:grid;grid-template-columns:minmax(0,1fr) 210px;grid-template-rows:auto auto auto auto;column-gap:26px;align-items:center;text-align:center}
+.opening-content{width:min(900px,94vw);display:grid;grid-template-columns:minmax(0,1fr) 280px;grid-template-rows:auto auto auto auto;column-gap:22px;align-items:center;text-align:center}
 .opening-content>.opening-symbol{grid-column:1;grid-row:1}
 .opening-content>.opening-title{grid-column:1;grid-row:2}
 .opening-content>.opening-sub{grid-column:1;grid-row:3}
 .opening-content>.enter{grid-column:1;grid-row:4;justify-self:center}
-.opening-rings{grid-column:2;grid-row:1/5;position:relative;width:210px;height:210px;perspective:900px;transform-style:preserve-3d;animation:ringsArrive 2s cubic-bezier(.16,.78,.24,1) both;filter:drop-shadow(0 18px 24px #0008)}
-.ring{position:absolute;width:142px;height:142px;border-radius:50%;border:15px solid transparent;background:linear-gradient(#28151b,#28151b) padding-box,linear-gradient(135deg,#fff0b8 0%,#a86e2d 13%,#ffe7a0 27%,#8c5524 43%,#f9d98e 58%,#9b652e 75%,#fff0bd 100%) border-box;box-shadow:inset 0 4px 7px #fff9, inset 0 -7px 10px #12090a,0 7px 12px #0009,0 0 18px #d4b27d35;transform-style:preserve-3d}
-.ring:after{content:"";position:absolute;inset:5px;border-radius:50%;border:2px solid #fff1b866;box-shadow:inset 0 0 7px #fff7}
-.ring-bride{left:8px;top:18px;transform:rotateX(67deg) rotateZ(-28deg);z-index:2}
-.ring-groom{right:4px;bottom:13px;width:150px;height:150px;border-width:17px;transform:rotateX(67deg) rotateZ(28deg);z-index:1}
-.ring-stone{position:absolute;left:50%;top:-24px;width:29px;height:29px;transform:translateX(-50%) rotate(45deg) translateZ(14px);background:linear-gradient(135deg,#fff 0%,#eaf4ff 24%,#9db9d4 48%,#fff 70%,#9cb2c8 100%);border:2px solid #fff8;box-shadow:0 0 10px #dcecff,0 0 25px #d4b27d99;clip-path:polygon(50% 0,88% 25%,100% 65%,50% 100%,0 65%,12% 25%)}
-.ring-spark{position:absolute;right:15px;top:10px;width:8px;height:8px;background:#fff;border-radius:50%;box-shadow:0 0 8px 4px #fff9,0 0 24px 9px #d4b27d88;animation:sparkPulse 2.4s ease-in-out infinite}
-@keyframes ringsArrive{0%{opacity:0;transform:translateZ(650px) scale(3.8) rotate(-18deg);filter:blur(12px) drop-shadow(0 30px 45px #000)}58%{opacity:1;filter:blur(0) drop-shadow(0 18px 24px #0008)}78%{transform:translateZ(-15px) scale(.94) rotate(2deg)}100%{opacity:1;transform:translateZ(0) scale(1) rotate(0)}}
-@keyframes sparkPulse{0%,100%{opacity:.45;transform:scale(.7)}50%{opacity:1;transform:scale(1.35)}}
-.opening-content>.opening-symbol{animation-delay:.18s}
-.opening-content>.opening-title{animation-delay:.32s}
-.opening-content>.opening-sub{animation-delay:.46s}
-.opening-content>.enter{animation-delay:.62s}
+.opening-rings{grid-column:2;grid-row:1/5;position:relative;width:280px;height:280px;perspective:1100px;transform-style:preserve-3d;animation:cinemaRings 2.6s cubic-bezier(.16,.78,.2,1) both;filter:drop-shadow(0 28px 35px #0009)}
+.lux-rings{position:relative;width:100%;height:100%;overflow:visible;transform-style:preserve-3d;animation:ringFloat 6s ease-in-out 2.6s infinite}
+.ring-aura{position:absolute;inset:14%;border-radius:50%;background:radial-gradient(ellipse,#d4b27d25 0%,#d4b27d0b 42%,transparent 70%);filter:blur(15px);z-index:-1}
+@keyframes cinemaRings{0%{opacity:0;transform:translateZ(950px) scale(5.2) rotate(-22deg);filter:blur(18px) drop-shadow(0 40px 55px #000)}45%{opacity:1;filter:blur(0) drop-shadow(0 28px 35px #0009)}72%{transform:translateZ(-35px) scale(.88) rotate(5deg)}88%{transform:translateZ(12px) scale(1.04) rotate(-2deg)}100%{opacity:1;transform:translateZ(0) scale(1) rotate(0)}}
+@keyframes ringFloat{0%,100%{transform:translateY(0) rotateX(0deg)}50%{transform:translateY(-9px) rotateX(3deg)}}
+.opening-content>.opening-symbol{animation-delay:.25s}
+.opening-content>.opening-title{animation-delay:.42s}
+.opening-content>.opening-sub{animation-delay:.58s}
+.opening-content>.enter{animation-delay:.75s}
 @media(max-width:600px){
- .opening-content{width:94vw;grid-template-columns:1fr;grid-template-rows:auto auto auto auto auto;gap:2px;padding:22px 12px}
- .opening-rings{grid-column:1;grid-row:1;width:150px;height:128px;justify-self:center;transform-origin:center;scale:.78;margin-bottom:2px}
- .ring{width:108px;height:108px;border-width:12px}
- .ring-bride{left:8px;top:10px}
- .ring-groom{right:4px;bottom:2px;width:114px;height:114px;border-width:13px}
- .ring-stone{width:23px;height:23px;top:-19px}
- .opening-content>.opening-symbol{grid-column:1;grid-row:2;font-size:76px}
+ .opening-content{width:94vw;grid-template-columns:1fr;grid-template-rows:auto auto auto auto auto;gap:0;padding:18px 12px}
+ .opening-rings{grid-column:1;grid-row:1;width:clamp(190px,62vw,250px);height:clamp(150px,48vw,205px);justify-self:center;margin-bottom:0}
+ .opening-content>.opening-symbol{grid-column:1;grid-row:2;font-size:74px}
  .opening-content>.opening-title{grid-column:1;grid-row:3;font-size:clamp(38px,10vw,54px)}
- .opening-content>.opening-sub{grid-column:1;grid-row:4;font-size:9px;margin-bottom:22px}
+ .opening-content>.opening-sub{grid-column:1;grid-row:4;font-size:9px;margin-bottom:20px}
  .opening-content>.enter{grid-column:1;grid-row:5}
 }
-@media(prefers-reduced-motion:reduce){.opening-rings{animation:none;opacity:1;transform:none}.ring-spark{animation:none}}
+@media(prefers-reduced-motion:reduce){.opening-rings,.lux-rings{animation:none;opacity:1;transform:none}}
 
 /* Үлкен, бұтақ тәрізді қазақы ою: өсіп, қайта жиналатын анимация */
 .opening-ornament{width:clamp(190px,36vw,480px);height:clamp(260px,56svh,560px);opacity:1;filter:drop-shadow(0 0 10px #d4b27d22);animation:none}
@@ -254,9 +246,45 @@ section{position:relative}
     <div class="opening-sub mono">АҒИЛА МЕН АЛЫМЖАН · 03.03.2027</div>
     <button class="enter mono" onclick="enterInvitation()">ТАРИХЫМЫЗҒА ЕНУ <span>↗</span></button>
     <div class="opening-rings" aria-hidden="true">
-      <div class="ring ring-bride"><span class="ring-stone"></span></div>
-      <div class="ring ring-groom"></div>
-      <span class="ring-spark"></span>
+      <svg class="lux-rings" viewBox="0 0 520 390">
+        <defs>
+          <linearGradient id="goldMetal" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff8d9"/><stop offset=".13" stop-color="#9b6428"/><stop offset=".27" stop-color="#fff0ae"/><stop offset=".43" stop-color="#b77b35"/><stop offset=".58" stop-color="#fff4c4"/><stop offset=".76" stop-color="#87501f"/><stop offset=".9" stop-color="#f8d98a"/><stop offset="1" stop-color="#fffbe4"/></linearGradient>
+          <linearGradient id="goldSide" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff1b5"/><stop offset=".18" stop-color="#a96b2b"/><stop offset=".48" stop-color="#59351c"/><stop offset=".72" stop-color="#e4b55d"/><stop offset="1" stop-color="#fff0b8"/></linearGradient>
+          <linearGradient id="whiteGold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff"/><stop offset=".2" stop-color="#aeb9c7"/><stop offset=".42" stop-color="#f9ffff"/><stop offset=".65" stop-color="#74869a"/><stop offset=".82" stop-color="#fff"/><stop offset="1" stop-color="#b6c6d8"/></linearGradient>
+          <radialGradient id="diamond" cx=".35" cy=".2" r=".8"><stop stop-color="#fff"/><stop offset=".28" stop-color="#dff5ff"/><stop offset=".55" stop-color="#8cb4d0"/><stop offset=".76" stop-color="#f9ffff"/><stop offset="1" stop-color="#6c8ba8"/></radialGradient>
+          <filter id="ringShadow" x="-40%" y="-40%" width="180%" height="190%"><feGaussianBlur in="SourceAlpha" stdDeviation="8"/><feOffset dy="13"/><feComponentTransfer><feFuncA type="linear" slope=".65"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+          <filter id="diamondGlow" x="-150%" y="-150%" width="400%" height="400%"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+        </defs>
+        <g filter="url(#ringShadow)">
+          <g transform="translate(195 195) rotate(-25)">
+            <ellipse rx="104" ry="145" fill="none" stroke="#4b2a16" stroke-width="36"/>
+            <ellipse rx="104" ry="145" fill="none" stroke="url(#goldSide)" stroke-width="31"/>
+            <ellipse rx="104" ry="145" fill="none" stroke="url(#goldMetal)" stroke-width="23"/>
+            <path d="M-92 -83 C-64 -132 4 -151 58 -122" fill="none" stroke="#fff7d8" stroke-width="5" stroke-linecap="round" opacity=".9"/>
+            <path d="M-96 83 C-64 130 2 151 55 123" fill="none" stroke="#7b4a20" stroke-width="4" opacity=".65"/>
+            <path d="M-72 -119 C-48 -140 -19 -148 10 -146" fill="none" stroke="#fff" stroke-width="2" opacity=".65"/>
+          </g>
+          <g transform="translate(326 194) rotate(24)">
+            <ellipse rx="112" ry="153" fill="none" stroke="#25303b" stroke-width="38"/>
+            <ellipse rx="112" ry="153" fill="none" stroke="url(#goldSide)" stroke-width="33"/>
+            <ellipse rx="112" ry="153" fill="none" stroke="url(#whiteGold)" stroke-width="24"/>
+            <path d="M-99 -91 C-67 -139 7 -158 65 -123" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".95"/>
+            <path d="M-99 91 C-64 140 7 157 66 123" fill="none" stroke="#536274" stroke-width="4" opacity=".75"/>
+          </g>
+        </g>
+        <g transform="translate(168 61)" filter="url(#diamondGlow)">
+          <path d="M-31 0 L-18 -22 L18 -22 L31 0 L0 43Z" fill="url(#diamond)" stroke="#fff" stroke-width="2"/>
+          <path d="M-31 0 L0 4 L-18 -22 M31 0 L0 4 L18 -22 M-18 -22 L0 4 L18 -22 M0 4 L0 43" fill="none" stroke="#fff" stroke-width="2" opacity=".9"/>
+          <path d="M-18 -22 L0 -30 L18 -22" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+          <path d="M-5 -12 L0 4 L9 -15" fill="none" stroke="#fff" stroke-width="2" opacity=".9"/>
+        </g>
+        <g fill="#fff4c6" filter="url(#diamondGlow)">
+          <path d="M78 99l4 11 11 4-11 4-4 11-4-11-11-4 11-4z" opacity=".85"/>
+          <path d="M426 115l3 8 8 3-8 3-3 8-3-8-8-3 8-3z" opacity=".7"/>
+          <circle cx="400" cy="275" r="3"/><circle cx="111" cy="274" r="2.5"/>
+        </g>
+      </svg>
+      <span class="ring-aura"></span>
     </div>
   </div>
 </div>
