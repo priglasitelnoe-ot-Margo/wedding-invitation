@@ -4,163 +4,157 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Агила & Алымжан — Свадебное приглашение</title>
+<title>Агила & Алымжан | 03.03.2027</title>
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:wght@400;500;600&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
 
 <style>
 :root {
-  --cream: #fbf6ef;
-  --rose: #b76e79;
-  --dark: #493b39;
-  --gold: #b69a70;
+  --cream: #fffaf4;
+  --gold: #b99a68;
+  --dark: #493b35;
+  --rose: #b85d68;
 }
 
-* { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
 
 body {
-  margin: 0;
   background: var(--cream);
   color: var(--dark);
   font-family: 'Cormorant Garamond', serif;
   overflow-x: hidden;
 }
 
-body.locked { overflow: hidden; }
+section {
+  position: relative;
+  padding: 85px 20px;
+  text-align: center;
+}
 
-.envelope-screen {
+.small-title {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 10px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 20px;
+}
+
+.script {
+  font-family: 'Great Vibes', cursive;
+  color: var(--rose);
+  font-weight: normal;
+}
+
+h1, h2, h3 {
+  font-weight: normal;
+}
+
+p {
+  line-height: 1.7;
+}
+
+/* КОНВЕРТ */
+
+#intro {
   position: fixed;
   inset: 0;
   z-index: 1000;
-  background: radial-gradient(circle, #fffaf5, #ead9d0);
+  background:
+    radial-gradient(circle at center, #fffdf9, #f1e5d8);
   display: flex;
-  align-items: center;
   justify-content: center;
+  align-items: center;
   flex-direction: column;
   transition: opacity 1s ease, visibility 1s ease;
 }
 
-.envelope-screen.hide {
+#intro.hide {
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
 }
 
-.envelope-caption {
-  font-family: 'Montserrat', sans-serif;
-  font-size: 10px;
-  letter-spacing: 4px;
-  text-transform: uppercase;
-  color: #8e7770;
-  margin-bottom: 30px;
+.envelope-wrap {
+  text-align: center;
+  cursor: pointer;
+  animation: appear 1.5s ease;
 }
 
 .envelope {
-  width: min(82vw, 350px);
-  height: 225px;
+  width: 270px;
+  height: 175px;
   position: relative;
-  cursor: pointer;
-  perspective: 900px;
-  filter: drop-shadow(0 18px 20px #7e62552b);
+  background: #e9d6c4;
+  margin: 0 auto 28px;
+  box-shadow: 0 15px 35px #8c70502b;
+  border-radius: 4px;
 }
 
-.envelope-back {
+.envelope::before {
+  content: "";
   position: absolute;
-  inset: 0;
-  background: #e8cfc5;
-  border-radius: 5px;
-}
-
-.envelope-letter {
-  position: absolute;
-  left: 8%;
-  right: 8%;
-  bottom: 10px;
-  height: 85%;
-  background: #fffaf5;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-direction: column;
-  text-align: center;
+  top: 0;
+  left: 0;
+  border-left: 135px solid transparent;
+  border-right: 135px solid transparent;
+  border-top: 100px solid #d8bda5;
+  transform-origin: top;
   transition: transform 1s ease;
+  z-index: 3;
+}
+
+.envelope::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  border-left: 135px solid transparent;
+  border-right: 135px solid transparent;
+  border-bottom: 95px solid #d1b59c;
   z-index: 2;
 }
 
-.envelope-letter span {
-  font-family: 'Great Vibes', cursive;
-  color: var(--rose);
+.envelope-heart {
+  position: absolute;
+  z-index: 4;
+  left: 50%;
+  top: 55%;
+  transform: translate(-50%, -50%);
+  color: #a94758;
   font-size: 37px;
 }
 
-.envelope-letter small {
+.envelope-text {
   font-family: 'Montserrat', sans-serif;
   letter-spacing: 3px;
-  font-size: 9px;
-  margin-top: 8px;
-}
-
-.envelope-front {
-  position: absolute;
-  inset: 0;
-  z-index: 3;
-  background: #e5c8bd;
-  clip-path: polygon(0 0, 50% 57%, 100% 0, 100% 100%, 0 100%);
-}
-
-.envelope-flap {
-  position: absolute;
-  inset: 0;
-  z-index: 4;
-  background: #d9b8ae;
-  clip-path: polygon(0 0, 100% 0, 50% 60%);
-  transform-origin: top;
-  transition: transform .8s ease;
-}
-
-.envelope-seal {
-  position: absolute;
-  z-index: 5;
-  left: 50%;
-  top: 53%;
-  transform: translate(-50%, -50%);
-  width: 48px;
-  height: 48px;
-  border-radius: 50%;
-  background: #a94f60;
-  color: white;
-  display: grid;
-  place-items: center;
-  font-size: 22px;
-  box-shadow: 0 3px 12px #75444b44;
-  transition: opacity .3s ease;
-}
-
-.envelope.open .envelope-flap { transform: rotateX(180deg); }
-.envelope.open .envelope-letter { transform: translateY(-115px); }
-.envelope.open .envelope-seal { opacity: 0; }
-
-.tap-hint {
-  margin-top: 35px;
-  font-family: 'Montserrat', sans-serif;
   font-size: 10px;
-  letter-spacing: 3px;
-  color: #8e7770;
-  animation: pulse 1.8s infinite;
+  color: #8b6d5a;
+  animation: pulse 2s infinite;
 }
 
-@keyframes pulse { 50% { opacity: .4; } }
-
-main { opacity: 0; transition: opacity 1.2s ease; }
-main.visible { opacity: 1; }
-
-section {
-  padding: 85px 22px;
-  text-align: center;
-  position: relative;
+#intro.open .envelope::before {
+  transform: rotateX(180deg);
 }
+
+@keyframes pulse {
+  50% { opacity: .45; }
+}
+
+@keyframes appear {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ГЛАВНЫЙ ЭКРАН */
 
 .hero {
   min-height: 100vh;
@@ -168,541 +162,617 @@ section {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding-top: 60px;
+  padding-top: 65px;
+  background:
+    linear-gradient(#fffaf4d9, #fffaf4e8),
+    radial-gradient(ellipse at center, #ead9ca, #fffaf4);
   overflow: hidden;
-  background: linear-gradient(#fbf6ef, #f4e8e1);
 }
 
-.eyebrow {
+.hero::before,
+.hero::after {
+  content: "✦";
+  position: absolute;
+  color: #c7a77b;
+  font-size: 24px;
+  opacity: .55;
+}
+
+.hero::before {
+  top: 18%;
+  left: 15%;
+}
+
+.hero::after {
+  bottom: 20%;
+  right: 15%;
+}
+
+.hero-top {
   font-family: 'Montserrat', sans-serif;
-  letter-spacing: 5px;
   font-size: 10px;
-  text-transform: uppercase;
-  color: #9b7770;
+  letter-spacing: 5px;
+  color: var(--gold);
+  margin-bottom: 22px;
 }
 
-.hero-couple {
-  width: min(88vw, 430px);
-  margin: 22px auto 5px;
-  animation: float 5s ease-in-out infinite;
+.couple-art {
+  width: min(300px, 78vw);
+  margin-bottom: 15px;
+  opacity: .9;
 }
 
-@keyframes float { 50% { transform: translateY(-8px); } }
-
-.hero h1 {
+.hero-names {
   font-family: 'Great Vibes', cursive;
-  color: var(--rose);
-  font-weight: 400;
   font-size: clamp(55px, 13vw, 88px);
   line-height: 1.1;
-  margin: 5px 0;
+  color: #a75c65;
+}
+
+.hero-amp {
+  font-size: 38px;
+  color: var(--gold);
+  margin: 4px 0;
 }
 
 .hero-date {
-  font-size: 23px;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 13px;
   letter-spacing: 5px;
-  margin-top: 15px;
+  margin-top: 25px;
+  color: #806b5b;
 }
 
 .hero-subtitle {
+  font-family: 'Cormorant Garamond', serif;
   font-size: 23px;
   font-style: italic;
   margin-top: 12px;
-  color: #8e716b;
+  color: #8d7062;
 }
 
-.scroll-note {
+.scroll-hint {
   position: absolute;
-  bottom: 25px;
+  bottom: 28px;
   font-family: 'Montserrat', sans-serif;
   font-size: 9px;
   letter-spacing: 3px;
-  color: #a58d82;
+  color: #a98c70;
 }
 
-.section-title {
-  font-family: 'Great Vibes', cursive;
-  font-size: clamp(43px, 10vw, 62px);
-  color: var(--rose);
-  font-weight: 400;
-  margin: 0 0 22px;
+/* ПРИГЛАШЕНИЕ */
+
+.invitation {
+  background: #fffaf4;
 }
 
-.invitation-text {
-  max-width: 550px;
-  margin: auto;
-  font-size: 23px;
-  line-height: 1.65;
+.invitation h2 {
+  font-size: 43px;
+  margin-bottom: 25px;
 }
 
-.decorative-line {
+.invitation p {
+  max-width: 540px;
+  margin: 0 auto;
+  font-size: 22px;
+  color: #76665c;
+}
+
+.decor-line {
   width: 65px;
   height: 1px;
   background: var(--gold);
   margin: 28px auto;
 }
 
-.date-section { background: #f1e3dc; }
+/* ДАТА */
+
+.date-section {
+  background: #f4ebe2;
+}
+
+.date-section h2 {
+  font-size: 45px;
+}
 
 .date-number {
-  font-size: clamp(58px, 15vw, 90px);
-  font-weight: 400;
-  color: #98716b;
-  line-height: 1;
-  margin: 15px 0;
+  font-size: clamp(65px, 15vw, 100px);
+  color: #a65d66;
+  line-height: 1.1;
+  margin: 20px 0;
 }
 
 .date-month {
-  font-size: 24px;
-  letter-spacing: 7px;
-  text-transform: uppercase;
+  font-family: 'Montserrat', sans-serif;
+  letter-spacing: 5px;
+  font-size: 13px;
 }
 
 .date-time {
-  font-size: 21px;
-  margin-top: 15px;
+  margin-top: 20px;
+  font-size: 25px;
+  color: #806b5b;
 }
+
+/* ТАЙМЕР */
 
 .countdown {
+  background: #fffaf4;
+}
+
+.countdown h2 {
+  font-size: 43px;
+  margin-bottom: 35px;
+}
+
+.timer {
   display: flex;
   justify-content: center;
-  gap: 17px;
   flex-wrap: wrap;
-  margin-top: 40px;
+  gap: 13px;
 }
 
-.countdown-item { min-width: 65px; }
+.timer-item {
+  min-width: 70px;
+  padding: 17px 10px;
+  border: 1px solid #d9c5ae;
+  background: #fffdf9;
+}
 
-.countdown-item strong {
+.timer-item strong {
   display: block;
-  font-size: 38px;
-  font-weight: 400;
-  color: var(--rose);
-}
-
-.countdown-item span {
   font-family: 'Montserrat', sans-serif;
-  font-size: 9px;
-  letter-spacing: 2px;
-  text-transform: uppercase;
+  font-size: 26px;
+  font-weight: 400;
+  color: #a65d66;
 }
 
-.venue-section { background: #fbf6ef; }
+.timer-item span {
+  display: block;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 8px;
+  letter-spacing: 1px;
+  margin-top: 7px;
+  color: #8d796a;
+}
+
+/* МЕСТО */
+
+.venue {
+  background: #f4ebe2;
+}
+
+.venue h2 {
+  font-size: 44px;
+  margin-bottom: 30px;
+}
 
 .venue-card {
-  max-width: 380px;
-  margin: 35px auto 0;
-  padding: 34px 23px;
+  max-width: 390px;
+  margin: 0 auto;
+  padding: 35px 22px;
   background: #fffaf4;
-  border: 1px solid #c7ad91;
-  outline: 1px solid #c7ad91;
-  outline-offset: -7px;
-  box-shadow: 0 12px 35px #795d4b15;
+  border: 1px solid #c5a77d;
+  outline: 1px solid #c5a77d;
+  outline-offset: 6px;
+  box-shadow: 0 15px 35px #78634b18;
   opacity: 0;
   transform: translateY(35px);
-  transition: all 1s ease;
+  transition: .9s ease;
 }
 
-.venue-card.show {
+.venue-card.visible {
   opacity: 1;
   transform: translateY(0);
 }
 
-.venue-label {
-  font-family: 'Montserrat', sans-serif;
-  font-size: 9px;
-  letter-spacing: 4px;
-  color: #9b7770;
-  text-transform: uppercase;
+.venue-icon {
+  font-size: 30px;
+  margin-bottom: 14px;
 }
 
-.venue-card h3 {
-  font-family: 'Great Vibes', cursive;
-  color: var(--rose);
-  font-size: 44px;
-  font-weight: 400;
-  margin: 15px 0;
+.venue-name {
+  font-size: 34px;
+  color: #a65d66;
+  margin-bottom: 15px;
 }
 
-.venue-card p {
+.venue-address {
   font-size: 19px;
-  line-height: 1.5;
-  margin: 8px 0;
+  color: #806b5b;
+  margin-bottom: 25px;
 }
 
-.map-button {
+.map-link {
   display: inline-block;
-  margin-top: 20px;
-  padding: 12px 25px;
-  border: 1px solid #b99a83;
-  color: #82685c;
   text-decoration: none;
+  background: #a65d66;
+  color: white;
+  padding: 13px 24px;
   font-family: 'Montserrat', sans-serif;
   font-size: 10px;
   letter-spacing: 2px;
   transition: .3s;
 }
 
-.map-button:hover {
-  background: #b99a83;
-  color: white;
+.map-link:hover {
+  background: #874751;
 }
 
-.rsvp-section { background: #f1e3dc; }
+/* RSVP */
 
-.rsvp-section > p {
-  font-size: 22px;
-  line-height: 1.5;
-  max-width: 480px;
-  margin: 0 auto 25px;
+.rsvp {
+  background: #fffaf4;
 }
 
-.rsvp-card {
-  width: min(100%, 440px);
-  margin: 30px auto 0;
-  padding: 30px 22px;
-  background: #fffaf5;
-  border: 1px solid #d8c0b2;
-  box-shadow: 0 12px 30px #795d4b12;
+.rsvp h2 {
+  font-size: 45px;
+  margin-bottom: 15px;
 }
 
-.rsvp-question {
-  font-size: 23px;
-  margin: 0 0 18px;
+.rsvp-description {
+  font-size: 20px;
+  color: #806b5b;
+  margin-bottom: 30px;
 }
 
-.choice-list {
-  display: grid;
-  gap: 12px;
+.rsvp-box {
+  max-width: 450px;
+  margin: auto;
   text-align: left;
 }
 
-.choice {
+.rsvp-option {
   display: flex;
   align-items: center;
   gap: 12px;
-  padding: 15px;
-  border: 1px solid #e3d2c8;
-  background: #fffdf9;
+  padding: 17px 15px;
+  border: 1px solid #e0cdb9;
+  margin-bottom: 12px;
   cursor: pointer;
-  font-family: 'Montserrat', sans-serif;
-  font-size: 12px;
-  line-height: 1.5;
-  transition: .25s;
+  font-size: 19px;
+  background: #fffdf9;
 }
 
-.choice:has(input:checked) {
-  border-color: #b77d80;
-  background: #f8eeea;
-}
-
-.choice input {
-  accent-color: #a86d76;
+.rsvp-option input {
+  accent-color: #a65d66;
   width: 17px;
   height: 17px;
-  flex-shrink: 0;
 }
 
-.guest-count-box {
-  margin-top: 24px;
-  text-align: left;
+.guest-count {
   display: none;
+  margin: 22px 0;
 }
 
-.guest-count-box.visible { display: block; }
-
-.guest-count-box label {
+.guest-count label {
   display: block;
   font-family: 'Montserrat', sans-serif;
-  font-size: 11px;
-  letter-spacing: 1px;
-  margin-bottom: 10px;
-  color: #81675e;
+  font-size: 10px;
+  letter-spacing: 2px;
+  margin-bottom: 12px;
+  color: #806b5b;
 }
 
-.guest-count-box select {
+.guest-count select {
   width: 100%;
   padding: 14px;
-  border: 1px solid #cdb6a8;
-  border-radius: 0;
-  background: #fffdf9;
-  color: #594743;
-  font-family: 'Montserrat', sans-serif;
-  font-size: 14px;
-  outline: none;
+  border: 1px solid #d9c5ae;
+  background: white;
+  font-size: 17px;
+  color: #493b35;
 }
 
 .whatsapp-button {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
+  display: block;
   width: 100%;
-  margin-top: 25px;
-  background: #899a7c;
+  border: none;
+  background: #a65d66;
   color: white;
-  text-decoration: none;
-  border: 0;
-  border-radius: 40px;
-  padding: 17px 20px;
+  padding: 17px 12px;
   font-family: 'Montserrat', sans-serif;
-  font-size: 11px;
-  letter-spacing: 1.3px;
+  letter-spacing: 2px;
+  font-size: 10px;
   cursor: pointer;
-  box-shadow: 0 8px 20px #65735c30;
-  transition: transform .3s, background .3s;
+  margin-top: 20px;
+  transition: .3s;
 }
 
 .whatsapp-button:hover {
-  transform: translateY(-3px);
-  background: #75876a;
+  background: #874751;
 }
 
-.rsvp-hint {
-  font-size: 15px;
-  line-height: 1.5;
-  color: #987d73;
-  margin: 17px 0 0;
+.rsvp-note {
+  text-align: center;
+  margin-top: 20px;
+  font-size: 16px;
+  color: #9b8878;
 }
+
+/* ФУТЕР */
 
 footer {
   padding: 55px 20px;
   text-align: center;
-  background: #e9d8d0;
+  background: #f4ebe2;
 }
 
-footer .names {
-  font-family: 'Great Vibes', cursive;
+footer .script {
   font-size: 48px;
-  color: var(--rose);
 }
 
 footer p {
-  font-size: 17px;
-  margin: 8px 0;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 9px;
+  letter-spacing: 3px;
+  margin-top: 15px;
+  color: #8d796a;
 }
 
-.music-button {
-  position: fixed;
-  z-index: 50;
-  right: 18px;
-  bottom: 18px;
-  width: 47px;
-  height: 47px;
-  border: 1px solid #b99a83;
-  border-radius: 50%;
-  background: #fffaf2;
-  color: #98716b;
-  font-size: 19px;
-  cursor: pointer;
-  box-shadow: 0 4px 15px #00000015;
-}
+/* ПАДАЮЩИЕ ЛЕПЕСТКИ */
 
 .petal {
   position: fixed;
   top: -30px;
-  z-index: 10;
+  z-index: 50;
   pointer-events: none;
-  color: #c88d91;
+  color: #c77d85;
   opacity: .55;
-  animation: fall linear infinite;
+  animation: fall linear forwards;
 }
 
 @keyframes fall {
-  to { transform: translateY(110vh) rotate(360deg); }
+  to {
+    transform: translateY(110vh) rotate(360deg);
+    opacity: 0;
+  }
 }
+
+/* БЕГУЩЕЕ СЕРДЦЕ */
 
 #heartPath {
   position: fixed;
   inset: 0;
   width: 100%;
   height: 100%;
-  z-index: 20;
   pointer-events: none;
-  opacity: .13;
+  z-index: 60;
+  overflow: visible;
 }
 
 #runningHeart {
   position: fixed;
-  z-index: 21;
-  left: 0;
-  top: 0;
-  width: 30px;
-  height: 30px;
-  font-size: 19px;
-  line-height: 1;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  z-index: 61;
+  font-size: 22px;
   pointer-events: none;
-  will-change: transform;
+  transform: translate(-50%, -50%);
+  filter: drop-shadow(0 2px 4px #b85d6840);
+}
+
+/* КНОПКА МУЗЫКИ */
+
+.music-button {
+  position: fixed;
+  right: 20px;
+  bottom: 22px;
+  width: 48px;
+  height: 48px;
+  z-index: 200;
+  border-radius: 50%;
+  border: 1px solid #c5a77d;
+  background: #fffaf4;
+  color: #a65d66;
+  font-size: 21px;
+  box-shadow: 0 4px 15px #493b3520;
+  cursor: pointer;
+}
+
+.music-button.playing {
+  animation: musicPulse 2s infinite;
+}
+
+@keyframes musicPulse {
+  50% {
+    box-shadow: 0 0 0 9px #b85d6820;
+  }
+}
+
+#youtubePlayer {
+  position: fixed;
+  width: 1px;
+  height: 1px;
+  left: -10px;
+  bottom: -10px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* ПОЯВЛЕНИЕ БЛОКОВ */
+
+.reveal {
+  opacity: 0;
+  transform: translateY(25px);
+  transition: 1s ease;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
 }
 
 @media (max-width: 480px) {
-  section { padding: 75px 19px; }
-  .invitation-text { font-size: 21px; }
-  .hero-date { font-size: 20px; }
-  .rsvp-card { padding: 25px 17px; }
+  section {
+    padding: 70px 18px;
+  }
+
+  .envelope {
+    transform: scale(.9);
+  }
+
+  .hero-names {
+    font-size: 66px;
+  }
+
+  .timer {
+    gap: 7px;
+  }
+
+  .timer-item {
+    min-width: 65px;
+    padding: 13px 7px;
+  }
+
+  .timer-item strong {
+    font-size: 22px;
+  }
 }
 </style>
 </head>
 
-<body class="locked">
+<body>
 
-<div class="envelope-screen" id="envelopeScreen">
-  <div class="envelope-caption">С любовью приглашаем вас</div>
-
-  <div class="envelope" id="envelope" onclick="openInvitation()">
-    <div class="envelope-back"></div>
-    <div class="envelope-letter">
-      <span>Агила & Алымжан</span>
-      <small>НАШ ДЕНЬ</small>
+<!-- КОНВЕРТ -->
+<div id="intro">
+  <div class="envelope-wrap" onclick="openInvitation()">
+    <div class="envelope">
+      <div class="envelope-heart">♥</div>
     </div>
-    <div class="envelope-front"></div>
-    <div class="envelope-flap"></div>
-    <div class="envelope-seal">♥</div>
+    <div class="envelope-text">ОТКРОЙТЕ НАШЕ ПРИГЛАШЕНИЕ</div>
   </div>
-
-  <div class="tap-hint">НАЖМИТЕ, ЧТОБЫ ОТКРЫТЬ</div>
 </div>
 
-<svg id="heartPath" viewBox="0 0 1000 1000" preserveAspectRatio="none">
-  <path id="heartLine"
-    d="M 70 0 C 250 130, 820 120, 850 260 S 200 390, 160 520 S 780 650, 850 790 S 250 920, 70 1000"
-    fill="none" stroke="#b76e79" stroke-width="2"
-    stroke-dasharray="5 10"/>
-</svg>
-<div id="runningHeart">❤️</div>
-
-<main id="mainContent">
-
+<!-- ГЛАВНЫЙ ЭКРАН -->
 <section class="hero">
-  <div class="eyebrow">Приглашение на свадьбу</div>
+  <div class="hero-top">ПРИГЛАШЕНИЕ НА СВАДЬБУ</div>
 
-  <svg class="hero-couple" viewBox="0 0 420 300" xmlns="http://www.w3.org/2000/svg">
-    <defs>
-      <linearGradient id="dress" x1="0" x2="1" y1="0" y2="1">
-        <stop offset="0" stop-color="#fffdf8"/>
-        <stop offset="1" stop-color="#dfc9c0"/>
-      </linearGradient>
-    </defs>
-    <path d="M55 275 Q210 245 365 275" fill="none" stroke="#c6a58f" stroke-width="1.5"/>
-    <path d="M190 75 Q180 35 215 35 Q245 35 240 76" fill="none" stroke="#9c6e5f" stroke-width="3"/>
-    <path d="M195 70 Q170 50 184 30 Q202 13 220 38 Q237 10 257 29 Q268 52 235 74" fill="#c99b91" opacity=".85"/>
-    <circle cx="210" cy="88" r="26" fill="#d8b19d"/>
-    <path d="M184 85 Q183 50 212 55 Q241 52 238 88 Q228 68 211 70 Q196 72 184 85" fill="#59423d"/>
-    <path d="M184 116 Q153 139 132 275 L286 275 Q264 146 237 116 Q210 139 184 116" fill="url(#dress)" stroke="#c5a99b" stroke-width="1.5"/>
-    <path d="M184 125 Q210 155 237 125 M165 183 Q210 205 257 183 M148 235 Q210 252 275 235" fill="none" stroke="#d2b9aa" stroke-width="1.5"/>
-    <path d="M184 118 Q145 125 136 158 M237 118 Q270 128 284 158" fill="none" stroke="#d8b19d" stroke-width="13" stroke-linecap="round"/>
-    <circle cx="302" cy="91" r="25" fill="#c9987e"/>
-    <path d="M278 83 Q279 52 306 59 Q327 62 327 88 Q310 72 278 83" fill="#443a36"/>
-    <path d="M278 117 Q258 131 252 176 L270 275 L355 275 L352 175 Q343 130 327 117 Q301 132 278 117" fill="#6d5550"/>
-    <path d="M278 120 L302 155 L327 120" fill="#f7eee5"/>
-    <path d="M302 155 L292 177 L302 190 L313 177 Z" fill="#b77b78"/>
-    <path d="M252 175 Q274 194 292 203 M352 175 Q331 194 313 203" fill="none" stroke="#c9987e" stroke-width="10" stroke-linecap="round"/>
-    <path d="M75 80 Q95 45 116 80 Q95 105 75 80 M330 40 Q350 5 370 40 Q350 65 330 40" fill="#c98d94" opacity=".7"/>
-    <path d="M93 215 Q108 195 122 215 Q108 232 93 215" fill="#c98d94" opacity=".5"/>
-    <circle cx="115" cy="50" r="4" fill="#b69a70"/>
-    <circle cx="345" cy="230" r="4" fill="#b69a70"/>
+  <svg class="couple-art" viewBox="0 0 300 220" xmlns="http://www.w3.org/2000/svg">
+    <path d="M60 210 C55 155 78 125 112 122 C145 119 153 158 150 210"
+      fill="#d8b9a5" opacity=".7"/>
+    <path d="M240 210 C245 155 222 125 188 122 C155 119 147 158 150 210"
+      fill="#b77b80" opacity=".65"/>
+    <circle cx="112" cy="72" r="30" fill="#d5a98e"/>
+    <circle cx="188" cy="72" r="30" fill="#d5a98e"/>
+    <path d="M81 70 Q76 22 117 30 Q145 35 142 83 Q126 53 103 51 Q93 68 81 70"
+      fill="#493b35"/>
+    <path d="M158 77 Q155 25 194 28 Q224 34 219 76 Q204 52 184 49 Q173 70 158 77"
+      fill="#493b35"/>
+    <path d="M143 110 Q150 119 157 110" fill="none" stroke="#a65d66" stroke-width="2"/>
+    <path d="M145 105 Q150 100 155 105" fill="none" stroke="#a65d66" stroke-width="2"/>
+    <path d="M150 100 C137 87 126 104 150 121 C174 104 163 87 150 100"
+      fill="#a65d66"/>
+    <path d="M90 139 Q110 125 130 145" fill="none" stroke="#fffaf4" stroke-width="3"/>
+    <path d="M170 145 Q190 125 210 139" fill="none" stroke="#fffaf4" stroke-width="3"/>
   </svg>
 
-  <h1>Агила & Алымжан</h1>
-  <div class="hero-date">03 · 03 · 2027</div>
+  <div class="hero-names">Агила</div>
+  <div class="hero-amp">&</div>
+  <div class="hero-names">Алымжан</div>
+
+  <div class="hero-date">03 • 03 • 2027</div>
   <div class="hero-subtitle">День нашей любви</div>
-  <div class="scroll-note">ЛИСТАЙТЕ ВНИЗ ↓</div>
+
+  <div class="scroll-hint">ЛИСТАЙТЕ ВНИЗ ↓</div>
 </section>
 
-<section>
-  <h2 class="section-title">Дорогие наши гости!</h2>
-  <div class="decorative-line"></div>
-  <p class="invitation-text">
-    В нашей жизни наступает особенный и счастливый день.
-    Мы будем очень рады разделить его с вами!
+<!-- ПРИГЛАШЕНИЕ -->
+<section class="invitation reveal">
+  <div class="small-title">С любовью и нежностью</div>
+  <h2 class="script">Дорогие родные и близкие!</h2>
+  <div class="decor-line"></div>
+  <p>
+    Мы будем счастливы разделить с вами один из самых
+    важных и прекрасных дней нашей жизни.
     Приглашаем вас стать частью нашей истории любви
-    и отпраздновать начало нашей семейной жизни.
+    и разделить с нами радость этого особенного дня.
   </p>
-  <div class="decorative-line"></div>
-  <p class="invitation-text" style="font-style:italic;color:#98716b">
-    С любовью, Агила и Алымжан ❤️
+  <div class="decor-line"></div>
+  <p class="script" style="font-size:42px;color:#a65d66">
+    Будем ждать вас!
   </p>
 </section>
 
-<section class="date-section">
-  <div class="eyebrow">Сохраните дату</div>
-  <h2 class="section-title">Наш особенный день</h2>
-  <div class="date-number">03</div>
-  <div class="date-month">Марта 2027</div>
+<!-- ДАТА -->
+<section class="date-section reveal">
+  <div class="small-title">Сохраните эту дату</div>
+  <h2 class="script">Наш особенный день</h2>
+  <div class="date-number">03.03</div>
+  <div class="date-month">МАРТА 2027 ГОДА</div>
   <div class="date-time">Начало торжества — 18:00</div>
-  <div class="decorative-line"></div>
-  <div class="eyebrow">До нашей встречи осталось</div>
+</section>
 
-  <div class="countdown">
-    <div class="countdown-item">
-      <strong id="days">000</strong><span>Дней</span>
+<!-- ОБРАТНЫЙ ОТСЧЁТ -->
+<section class="countdown reveal">
+  <div class="small-title">До нашей встречи осталось</div>
+  <h2 class="script">Считаем дни вместе</h2>
+
+  <div class="timer">
+    <div class="timer-item">
+      <strong id="days">000</strong>
+      <span>ДНЕЙ</span>
     </div>
-    <div class="countdown-item">
-      <strong id="hours">00</strong><span>Часов</span>
+    <div class="timer-item">
+      <strong id="hours">00</strong>
+      <span>ЧАСОВ</span>
     </div>
-    <div class="countdown-item">
-      <strong id="minutes">00</strong><span>Минут</span>
+    <div class="timer-item">
+      <strong id="minutes">00</strong>
+      <span>МИНУТ</span>
     </div>
-    <div class="countdown-item">
-      <strong id="seconds">00</strong><span>Секунд</span>
+    <div class="timer-item">
+      <strong id="seconds">00</strong>
+      <span>СЕКУНД</span>
     </div>
   </div>
 </section>
 
-<section class="venue-section">
-  <div class="eyebrow">Будем ждать вас</div>
-  <h2 class="section-title">Место встречи</h2>
-  <p class="invitation-text">
-    Будем счастливы видеть вас рядом с нами
-    в этот незабываемый вечер.
-  </p>
+<!-- МЕСТО ВСТРЕЧИ -->
+<section class="venue">
+  <div class="small-title">Ждём вас</div>
+  <h2 class="script">Место встречи</h2>
 
   <div class="venue-card" id="venueCard">
-    <div class="venue-label">Свадебное торжество</div>
-    <h3>Hanshaiym Hall</h3>
-    <div class="decorative-line"></div>
-    <p>03 марта 2027 года</p>
-    <p>Начало в 18:00</p>
-    <p>село Бесагаш, улица Райымбек батыра, 145а</p>
-    <a class="map-button"
+    <div class="venue-icon">✦</div>
+    <div class="venue-name script">Hanshaiym Hall</div>
+    <div class="decor-line"></div>
+    <div class="venue-address">
+      село Бесагаш,<br>
+      улица Райымбек батыра, 145а
+    </div>
+    <a class="map-link"
        href="https://2gis.kz/almaty/search/Hanshaiym%20Hall"
-       target="_blank" rel="noopener">
+       target="_blank">
       ПОСМОТРЕТЬ НА КАРТЕ
     </a>
   </div>
 </section>
 
-<section class="rsvp-section">
-  <div class="eyebrow">Ваш ответ очень важен для нас</div>
-  <h2 class="section-title">Будете с нами?</h2>
-  <p>
-    Пожалуйста, выберите один из вариантов
-    и подтвердите своё присутствие.
+<!-- RSVP -->
+<section class="rsvp reveal">
+  <div class="small-title">Пожалуйста, подтвердите присутствие</div>
+  <h2 class="script">Будете с нами?</h2>
+  <p class="rsvp-description">
+    Будем благодарны, если вы сообщите нам о своём решении.
   </p>
 
-  <div class="rsvp-card">
-    <p class="rsvp-question">Сможете ли вы прийти на нашу свадьбу?</p>
+  <div class="rsvp-box">
 
-    <div class="choice-list">
-      <label class="choice">
-        <input type="radio" name="attendance" value="yes">
-        <span>❤️ Да, с удовольствием придём!</span>
-      </label>
+    <label class="rsvp-option">
+      <input type="radio" name="attendance" value="yes"
+             onchange="toggleGuests()">
+      <span>❤️ Да, с удовольствием придём!</span>
+    </label>
 
-      <label class="choice">
-        <input type="radio" name="attendance" value="no">
-        <span>К сожалению, не сможем прийти</span>
-      </label>
-    </div>
+    <label class="rsvp-option">
+      <input type="radio" name="attendance" value="no"
+             onchange="toggleGuests()">
+      <span>К сожалению, не сможем прийти</span>
+    </label>
 
-    <div class="guest-count-box" id="guestCountBox">
-      <label for="guestCount">Сколько человек придёт от вашей семьи?</label>
-      <select id="guestCount">
+    <div class="guest-count" id="guestCount">
+      <label for="guests">СКОЛЬКО ЧЕЛОВЕК БУДЕТ ОТ ВАШЕЙ СЕМЬИ?</label>
+      <select id="guests">
         <option value="1">1 человек</option>
-        <option value="2" selected>2 человека</option>
+        <option value="2">2 человека</option>
         <option value="3">3 человека</option>
         <option value="4">4 человека</option>
         <option value="5">5 человек</option>
@@ -714,230 +784,228 @@ footer p {
       </select>
     </div>
 
-    <button class="whatsapp-button" id="sendRsvp">
-      <span>♡</span> ОТПРАВИТЬ ОТВЕТ В WHATSAPP
+    <button class="whatsapp-button" onclick="sendRSVP()">
+      ОТПРАВИТЬ ОТВЕТ В WHATSAPP
     </button>
 
-    <p class="rsvp-hint">
-      После нажатия откроется WhatsApp с готовым сообщением.
-      Вам останется только отправить его нам.
-    </p>
+    <div class="rsvp-note">
+      Спасибо, что разделите с нами этот день ❤️
+    </div>
   </div>
 </section>
 
 <footer>
-  <div class="names">Агила & Алымжан</div>
-  <p>03 · 03 · 2027</p>
-  <p>С любовью и благодарностью ❤️</p>
+  <div class="script">С любовью, Агила & Алымжан</div>
+  <p>03 • 03 • 2027</p>
 </footer>
 
-</main>
+<!-- БЕГУЩЕЕ СЕРДЕЧКО -->
+<svg id="heartPath" viewBox="0 0 1000 1000"
+     preserveAspectRatio="none">
+  <path id="heartLine"
+    d="M 950 80
+       C 750 180, 200 180, 80 350
+       S 300 580, 850 500
+       S 900 750, 100 850"
+    fill="none"
+    stroke="none"/>
+</svg>
+<div id="runningHeart">❤️</div>
 
-<button class="music-button" id="musicButton" aria-label="Включить музыку">♫</button>
-<div id="youtubePlayer" style="position:fixed;left:-9999px;top:-9999px"></div>
+<!-- МУЗЫКА -->
+<button class="music-button" id="musicButton"
+        onclick="toggleMusic()" aria-label="Включить музыку">
+  ♫
+</button>
+
+<div id="youtubePlayer"></div>
 
 <script>
-function openInvitation() {
-  const envelope = document.getElementById('envelope');
-  const screen = document.getElementById('envelopeScreen');
-  const main = document.getElementById('mainContent');
+/* ОТКРЫТИЕ ПРИГЛАШЕНИЯ */
 
-  envelope.classList.add('open');
+function openInvitation() {
+  const intro = document.getElementById('intro');
+  intro.classList.add('open');
 
   setTimeout(() => {
-    screen.classList.add('hide');
-    main.classList.add('visible');
-    document.body.classList.remove('locked');
-    createPetals();
-    moveHeart();
-  }, 1100);
+    intro.classList.add('hide');
+  }, 650);
 }
 
-/* Обратный отсчёт */
+/* МУЗЫКА: CHRISTINA PERRI — A THOUSAND YEARS */
+
+const youtubeVideoId = 'rtOvBOTyX00';
+let musicPlaying = false;
+
+function toggleMusic() {
+  const button = document.getElementById('musicButton');
+  const player = document.getElementById('youtubePlayer');
+
+  if (!musicPlaying) {
+    player.innerHTML = '';
+
+    const iframe = document.createElement('iframe');
+    iframe.width = '1';
+    iframe.height = '1';
+    iframe.allow = 'autoplay; encrypted-media';
+    iframe.src =
+      'https://www.youtube-nocookie.com/embed/' +
+      youtubeVideoId +
+      '?autoplay=1&loop=1&playlist=' +
+      youtubeVideoId +
+      '&controls=0&playsinline=1';
+
+    player.appendChild(iframe);
+
+    musicPlaying = true;
+    button.classList.add('playing');
+    button.innerHTML = 'Ⅱ';
+    button.setAttribute('aria-label', 'Остановить музыку');
+  } else {
+    player.innerHTML = '';
+    musicPlaying = false;
+    button.classList.remove('playing');
+    button.innerHTML = '♫';
+    button.setAttribute('aria-label', 'Включить музыку');
+  }
+}
+
+/* ОБРАТНЫЙ ОТСЧЁТ */
+
 const weddingDate = new Date('2027-03-03T18:00:00+05:00').getTime();
 
 function updateCountdown() {
-  const distance = weddingDate - Date.now();
+  const now = Date.now();
+  const distance = weddingDate - now;
 
   if (distance <= 0) {
-    document.getElementById('days').textContent = '000';
+    document.getElementById('days').textContent = '0';
     document.getElementById('hours').textContent = '00';
     document.getElementById('minutes').textContent = '00';
     document.getElementById('seconds').textContent = '00';
     return;
   }
 
-  document.getElementById('days').textContent =
-    Math.floor(distance / 86400000);
+  const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+  const hours = Math.floor((distance / (1000 * 60 * 60)) % 24);
+  const minutes = Math.floor((distance / (1000 * 60)) % 60);
+  const seconds = Math.floor((distance / 1000) % 60);
 
-  document.getElementById('hours').textContent =
-    String(Math.floor((distance % 86400000) / 3600000)).padStart(2, '0');
-
-  document.getElementById('minutes').textContent =
-    String(Math.floor((distance % 3600000) / 60000)).padStart(2, '0');
-
-  document.getElementById('seconds').textContent =
-    String(Math.floor((distance % 60000) / 1000)).padStart(2, '0');
+  document.getElementById('days').textContent = days;
+  document.getElementById('hours').textContent = String(hours).padStart(2, '0');
+  document.getElementById('minutes').textContent = String(minutes).padStart(2, '0');
+  document.getElementById('seconds').textContent = String(seconds).padStart(2, '0');
 }
 
 updateCountdown();
 setInterval(updateCountdown, 1000);
 
-/* Анимация карточки места встречи */
-const venueObserver = new IntersectionObserver(entries => {
-  entries.forEach(entry => {
-    if (entry.isIntersecting) {
-      entry.target.classList.add('show');
-    }
-  });
-}, { threshold: 0.2 });
+/* RSVP */
 
-venueObserver.observe(document.getElementById('venueCard'));
+function toggleGuests() {
+  const selected = document.querySelector(
+    'input[name="attendance"]:checked'
+  );
 
-/* Падающие лепестки */
-function createPetals() {
-  for (let i = 0; i < 17; i++) {
-    const petal = document.createElement('div');
-    petal.className = 'petal';
-    petal.textContent = Math.random() > 0.5 ? '✿' : '♥';
-    petal.style.left = Math.random() * 100 + 'vw';
-    petal.style.fontSize = (10 + Math.random() * 12) + 'px';
-    petal.style.animationDuration = (8 + Math.random() * 12) + 's';
-    petal.style.animationDelay = (Math.random() * 10) + 's';
-    document.body.appendChild(petal);
-  }
+  const guestCount = document.getElementById('guestCount');
+
+  guestCount.style.display =
+    selected && selected.value === 'yes' ? 'block' : 'none';
 }
 
-/* Сердечко движется по волнистой линии при прокрутке */
-const path = document.getElementById('heartLine');
-const heart = document.getElementById('runningHeart');
-
-function moveHeart() {
-  const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
-  const progress = maxScroll > 0 ? window.scrollY / maxScroll : 0;
-  const point = path.getPointAtLength(progress * path.getTotalLength());
-  const rect = document.getElementById('heartPath').getBoundingClientRect();
-
-  const x = rect.left + point.x / 1000 * rect.width;
-  const y = rect.top + point.y / 1000 * rect.height;
-
-  heart.style.transform = `translate(${x - 15}px, ${y - 15}px)`;
-}
-
-window.addEventListener('scroll', moveHeart, { passive: true });
-window.addEventListener('resize', moveHeart);
-moveHeart();
-
-/* Подтверждение участия и количество гостей */
-const attendanceInputs = document.querySelectorAll('input[name="attendance"]');
-const guestCountBox = document.getElementById('guestCountBox');
-const guestCount = document.getElementById('guestCount');
-const sendRsvp = document.getElementById('sendRsvp');
-
-attendanceInputs.forEach(input => {
-  input.addEventListener('change', () => {
-    if (input.value === 'yes' && input.checked) {
-      guestCountBox.classList.add('visible');
-    } else if (input.value === 'no' && input.checked) {
-      guestCountBox.classList.remove('visible');
-    }
-  });
-});
-
-sendRsvp.addEventListener('click', () => {
-  const selected = document.querySelector('input[name="attendance"]:checked');
+function sendRSVP() {
+  const selected = document.querySelector(
+    'input[name="attendance"]:checked'
+  );
 
   if (!selected) {
-    alert('Пожалуйста, выберите один из вариантов ответа ❤️');
+    alert('Пожалуйста, выберите вариант ответа ❤️');
     return;
   }
 
   let message = '';
 
   if (selected.value === 'yes') {
-    const count = guestCount.value;
-    const peopleWord = count === '1' ? 'человек' :
-      (count >= '2' && count <= '4' ? 'человека' : 'человек');
+    const count = Number(document.getElementById('guests').value);
+    const word = count === 1 ? 'человек' :
+      (count >= 2 && count <= 4 ? 'человека' : 'человек');
 
     message =
       'Здравствуйте! ❤️ Мы с радостью подтверждаем, что придём на свадьбу Агилы и Алымжана 3 марта 2027 года. От нашей семьи будет ' +
-      count + ' ' + peopleWord + '. До встречи!';
+      count + ' ' + word + '. До встречи!';
   } else {
     message =
       'Здравствуйте! ❤️ Спасибо большое за приглашение на свадьбу Агилы и Алымжана 3 марта 2027 года. К сожалению, мы не сможем прийти. Желаем вам огромного счастья!';
   }
 
-  const whatsappUrl =
+  const whatsappURL =
     'https://wa.me/77079262800?text=' + encodeURIComponent(message);
 
-  window.open(whatsappUrl, '_blank');
-});
-
-/* Музыка YouTube */
-let player;
-let playerReady = false;
-let musicPlaying = false;
-
-const musicButton = document.getElementById('musicButton');
-
-function loadYouTube() {
-  if (window.YT && window.YT.Player) {
-    createPlayer();
-    return;
-  }
-
-  if (!document.getElementById('youtube-api')) {
-    const tag = document.createElement('script');
-    tag.id = 'youtube-api';
-    tag.src = 'https://www.youtube.com/iframe_api';
-    document.head.appendChild(tag);
-  }
+  window.open(whatsappURL, '_blank');
 }
 
-window.onYouTubeIframeAPIReady = function() {
-  createPlayer();
-};
+/* АНИМАЦИЯ ПОЯВЛЕНИЯ */
 
-function createPlayer() {
-  if (player) return;
-
-  player = new YT.Player('youtubePlayer', {
-    height: '1',
-    width: '1',
-    videoId: 'ssXS35XB3os',
-    playerVars: {
-      autoplay: 0,
-      loop: 1,
-      playlist: 'ssXS35XB3os'
-    },
-    events: {
-      onReady: function() {
-        playerReady = true;
-        musicButton.textContent = '♫';
-      }
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
     }
   });
+}, { threshold: 0.15 });
+
+document.querySelectorAll('.reveal, #venueCard').forEach(element => {
+  observer.observe(element);
+});
+
+/* ПАДАЮЩИЕ ЛЕПЕСТКИ */
+
+function createPetal() {
+  const petal = document.createElement('div');
+  petal.className = 'petal';
+  petal.innerHTML = Math.random() > 0.5 ? '✿' : '❀';
+
+  petal.style.left = Math.random() * 100 + 'vw';
+  petal.style.fontSize = (10 + Math.random() * 13) + 'px';
+  petal.style.animationDuration = (7 + Math.random() * 7) + 's';
+
+  document.body.appendChild(petal);
+
+  setTimeout(() => petal.remove(), 15000);
 }
 
-musicButton.addEventListener('click', function() {
-  if (!playerReady) {
-    loadYouTube();
-    musicButton.textContent = '…';
-    return;
-  }
+setInterval(createPetal, 850);
 
-  if (!musicPlaying) {
-    player.playVideo();
-    musicPlaying = true;
-    musicButton.textContent = 'Ⅱ';
-  } else {
-    player.pauseVideo();
-    musicPlaying = false;
-    musicButton.textContent = '♫';
-  }
-});
+/* СЕРДЕЧКО, КОТОРОЕ ДВИЖЕТСЯ ВМЕСТЕ СО СТРАНИЦЕЙ */
+
+function moveRunningHeart() {
+  const heart = document.getElementById('runningHeart');
+  const path = document.getElementById('heartLine');
+
+  const maxScroll =
+    document.documentElement.scrollHeight - window.innerHeight;
+
+  const progress = maxScroll > 0
+    ? window.scrollY / maxScroll
+    : 0;
+
+  const length = path.getTotalLength();
+  const point = path.getPointAtLength(progress * length);
+
+  const x = point.x / 1000 * window.innerWidth;
+  const y = point.y / 1000 * window.innerHeight;
+
+  heart.style.left = x + 'px';
+  heart.style.top = y + 'px';
+}
+
+window.addEventListener('scroll', moveRunningHeart);
+window.addEventListener('resize', moveRunningHeart);
+window.addEventListener('load', moveRunningHeart);
+moveRunningHeart();
 </script>
 
 </body>
 </html>
+
 
