@@ -174,6 +174,31 @@ section{position:relative}
 .opening-content>.opening-title{animation-delay:.3s}
 .opening-content>.opening-sub{animation-delay:.45s}
 .opening-content>.enter{animation-delay:.6s}
+/* Үлкен, бұтақ тәрізді қазақы ою: өсіп, қайта жиналатын анимация */
+.opening-ornament{width:clamp(190px,36vw,480px);height:clamp(260px,56svh,560px);opacity:1;filter:drop-shadow(0 0 10px #d4b27d22);animation:none}
+.opening-ornament svg{width:100%;height:100%;overflow:visible}
+.opening-ornament path{fill:none;stroke:#e2bd83;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1500;stroke-dashoffset:1500;animation:branchGrow 5.8s cubic-bezier(.55,.05,.35,1) infinite alternate;filter:drop-shadow(0 0 4px #d4b27d55)}
+.opening-ornament .sprig,.opening-ornament .bud{fill:#d4b27d0c;stroke:#e7c995;stroke-width:1.45}
+.opening-ornament .sprig:nth-of-type(2){animation-delay:.25s}
+.opening-ornament .sprig:nth-of-type(3){animation-delay:.5s}
+.opening-ornament .sprig:nth-of-type(4){animation-delay:.75s}
+.opening-ornament .curl{stroke:#c98d57;stroke-width:1.8}
+.opening-ornament .bud{animation-delay:1s}
+.opening-ornament.tl{top:2%;left:1%;transform:none}
+.opening-ornament.tr{top:2%;right:1%;left:auto;transform:scaleX(-1)}
+.opening-ornament.bl{bottom:2%;left:1%;top:auto;transform:scaleY(-1)}
+.opening-ornament.br{bottom:2%;right:1%;top:auto;left:auto;transform:scale(-1)}
+.opening-ornament:after{display:none}
+.opening-content{z-index:3;max-width:720px;padding:30px;background:radial-gradient(ellipse at center,#170d12d9 0%,#170d1280 65%,transparent 100%)}
+@keyframes branchGrow{0%{stroke-dashoffset:1500;opacity:.28}65%{opacity:1}100%{stroke-dashoffset:0;opacity:1}}
+@media(max-width:600px){
+ .opening-ornament{width:clamp(150px,43vw,210px);height:43svh;opacity:.86}
+ .opening-ornament.tl{top:1%;left:-3%}.opening-ornament.tr{top:1%;right:-3%}
+ .opening-ornament.bl{bottom:1%;left:-3%}.opening-ornament.br{bottom:1%;right:-3%}
+ .opening-content{padding:24px 12px}
+}
+@media(prefers-reduced-motion:reduce){.opening-ornament path{animation:none;stroke-dashoffset:0}}
+
 
 .floating{position:fixed;z-index:50;pointer-events:none;color:#df7184;animation:rise linear forwards;text-shadow:0 0 15px #c52e4d55}
 @keyframes rise{to{transform:translateY(-110vh) rotate(35deg);opacity:0}}
@@ -188,10 +213,46 @@ section{position:relative}
 <div id="progress"></div><div class="noise"></div>
 <div id="opening">
   <div class="opening-lines"></div>
-  <div class="opening-ornament tl" aria-hidden="true"><svg viewBox="0 0 100 100"><path d="M8 92V38Q8 8 38 8H92 M8 58Q8 28 38 28H58Q72 28 72 42V58Q72 72 58 72H42Q28 72 28 58V48Q28 38 38 38H48 M28 8Q28 18 38 18H72Q82 18 82 28V62Q82 72 92 72 M8 78Q18 78 18 68V38Q18 18 38 18 M58 8Q58 18 68 18Q82 18 82 32V42"/></svg></div>
-  <div class="opening-ornament tr" aria-hidden="true"><svg viewBox="0 0 100 100"><path d="M8 92V38Q8 8 38 8H92 M8 58Q8 28 38 28H58Q72 28 72 42V58Q72 72 58 72H42Q28 72 28 58V48Q28 38 38 38H48 M28 8Q28 18 38 18H72Q82 18 82 28V62Q82 72 92 72 M8 78Q18 78 18 68V38Q18 18 38 18 M58 8Q58 18 68 18Q82 18 82 32V42"/></svg></div>
-  <div class="opening-ornament bl" aria-hidden="true"><svg viewBox="0 0 100 100"><path d="M8 92V38Q8 8 38 8H92 M8 58Q8 28 38 28H58Q72 28 72 42V58Q72 72 58 72H42Q28 72 28 58V48Q28 38 38 38H48 M28 8Q28 18 38 18H72Q82 18 82 28V62Q82 72 92 72 M8 78Q18 78 18 68V38Q18 18 38 18 M58 8Q58 18 68 18Q82 18 82 32V42"/></svg></div>
-  <div class="opening-ornament br" aria-hidden="true"><svg viewBox="0 0 100 100"><path d="M8 92V38Q8 8 38 8H92 M8 58Q8 28 38 28H58Q72 28 72 42V58Q72 72 58 72H42Q28 72 28 58V48Q28 38 38 38H48 M28 8Q28 18 38 18H72Q82 18 82 28V62Q82 72 92 72 M8 78Q18 78 18 68V38Q18 18 38 18 M58 8Q58 18 68 18Q82 18 82 32V42"/></svg></div>
+  <div class="opening-ornament tl" aria-hidden="true"><svg viewBox="0 0 240 400" role="presentation">
+<path class="stem" d="M12 390 C42 350 22 320 58 286 C92 254 42 226 78 188 C112 151 65 124 104 91 C130 69 151 49 151 10"/>
+<path class="sprig" d="M48 300 C20 295 8 270 17 246 C42 250 57 271 48 300Z M58 285 C80 280 94 260 89 239 C68 243 53 262 58 285Z"/>
+<path class="sprig" d="M70 205 C43 197 34 174 45 153 C68 162 80 183 70 205Z M81 190 C105 181 116 160 107 140 C85 149 73 169 81 190Z"/>
+<path class="sprig" d="M98 112 C79 100 78 79 94 63 C112 77 116 98 98 112Z M111 96 C135 92 149 74 145 54 C122 57 107 74 111 96Z"/>
+<path class="curl" d="M18 350 C-1 332 5 305 29 300 C48 296 59 314 48 327 C40 337 25 330 29 319"/>
+<path class="curl" d="M112 154 C139 158 158 142 151 122 C146 108 127 111 128 124 C129 132 139 133 142 127"/>
+<path class="curl" d="M148 28 C174 6 203 18 199 42 C196 60 174 62 170 47 C167 37 180 31 187 38"/>
+<path class="bud" d="M35 365 C20 350 24 335 39 326 C54 340 52 355 35 365Z M39 326 C43 311 56 304 68 310 C65 327 53 335 39 326Z"/>
+</svg></div>
+  <div class="opening-ornament tr" aria-hidden="true"><svg viewBox="0 0 240 400" role="presentation">
+<path class="stem" d="M12 390 C42 350 22 320 58 286 C92 254 42 226 78 188 C112 151 65 124 104 91 C130 69 151 49 151 10"/>
+<path class="sprig" d="M48 300 C20 295 8 270 17 246 C42 250 57 271 48 300Z M58 285 C80 280 94 260 89 239 C68 243 53 262 58 285Z"/>
+<path class="sprig" d="M70 205 C43 197 34 174 45 153 C68 162 80 183 70 205Z M81 190 C105 181 116 160 107 140 C85 149 73 169 81 190Z"/>
+<path class="sprig" d="M98 112 C79 100 78 79 94 63 C112 77 116 98 98 112Z M111 96 C135 92 149 74 145 54 C122 57 107 74 111 96Z"/>
+<path class="curl" d="M18 350 C-1 332 5 305 29 300 C48 296 59 314 48 327 C40 337 25 330 29 319"/>
+<path class="curl" d="M112 154 C139 158 158 142 151 122 C146 108 127 111 128 124 C129 132 139 133 142 127"/>
+<path class="curl" d="M148 28 C174 6 203 18 199 42 C196 60 174 62 170 47 C167 37 180 31 187 38"/>
+<path class="bud" d="M35 365 C20 350 24 335 39 326 C54 340 52 355 35 365Z M39 326 C43 311 56 304 68 310 C65 327 53 335 39 326Z"/>
+</svg></div>
+  <div class="opening-ornament bl" aria-hidden="true"><svg viewBox="0 0 240 400" role="presentation">
+<path class="stem" d="M12 390 C42 350 22 320 58 286 C92 254 42 226 78 188 C112 151 65 124 104 91 C130 69 151 49 151 10"/>
+<path class="sprig" d="M48 300 C20 295 8 270 17 246 C42 250 57 271 48 300Z M58 285 C80 280 94 260 89 239 C68 243 53 262 58 285Z"/>
+<path class="sprig" d="M70 205 C43 197 34 174 45 153 C68 162 80 183 70 205Z M81 190 C105 181 116 160 107 140 C85 149 73 169 81 190Z"/>
+<path class="sprig" d="M98 112 C79 100 78 79 94 63 C112 77 116 98 98 112Z M111 96 C135 92 149 74 145 54 C122 57 107 74 111 96Z"/>
+<path class="curl" d="M18 350 C-1 332 5 305 29 300 C48 296 59 314 48 327 C40 337 25 330 29 319"/>
+<path class="curl" d="M112 154 C139 158 158 142 151 122 C146 108 127 111 128 124 C129 132 139 133 142 127"/>
+<path class="curl" d="M148 28 C174 6 203 18 199 42 C196 60 174 62 170 47 C167 37 180 31 187 38"/>
+<path class="bud" d="M35 365 C20 350 24 335 39 326 C54 340 52 355 35 365Z M39 326 C43 311 56 304 68 310 C65 327 53 335 39 326Z"/>
+</svg></div>
+  <div class="opening-ornament br" aria-hidden="true"><svg viewBox="0 0 240 400" role="presentation">
+<path class="stem" d="M12 390 C42 350 22 320 58 286 C92 254 42 226 78 188 C112 151 65 124 104 91 C130 69 151 49 151 10"/>
+<path class="sprig" d="M48 300 C20 295 8 270 17 246 C42 250 57 271 48 300Z M58 285 C80 280 94 260 89 239 C68 243 53 262 58 285Z"/>
+<path class="sprig" d="M70 205 C43 197 34 174 45 153 C68 162 80 183 70 205Z M81 190 C105 181 116 160 107 140 C85 149 73 169 81 190Z"/>
+<path class="sprig" d="M98 112 C79 100 78 79 94 63 C112 77 116 98 98 112Z M111 96 C135 92 149 74 145 54 C122 57 107 74 111 96Z"/>
+<path class="curl" d="M18 350 C-1 332 5 305 29 300 C48 296 59 314 48 327 C40 337 25 330 29 319"/>
+<path class="curl" d="M112 154 C139 158 158 142 151 122 C146 108 127 111 128 124 C129 132 139 133 142 127"/>
+<path class="curl" d="M148 28 C174 6 203 18 199 42 C196 60 174 62 170 47 C167 37 180 31 187 38"/>
+<path class="bud" d="M35 365 C20 350 24 335 39 326 C54 340 52 355 35 365Z M39 326 C43 311 56 304 68 310 C65 327 53 335 39 326Z"/>
+</svg></div>
   <div class="opening-content">
     <div class="opening-symbol">A<span style="font-size:.55em;color:#d4b27d">&</span>A</div>
     <div class="opening-title">Бір тарих.<br><i class="red">Екі тағдыр.</i></div>
