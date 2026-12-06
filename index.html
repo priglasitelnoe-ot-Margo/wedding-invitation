@@ -785,6 +785,15 @@ function openInvitation() {
   const intro = document.getElementById('intro');
   intro.classList.add('open');
 
+  // Запускаем музыку прямо в обработчике нажатия — это важно для iPhone/iPad.
+  weddingAudio.play().then(() => {
+    musicButton.classList.add('playing');
+    musicButton.innerHTML = 'Ⅱ';
+    musicButton.setAttribute('aria-label', 'Остановить музыку');
+  }).catch(() => {
+    // Если браузер запретил автозапуск, музыку можно включить кнопкой ♫.
+  });
+
   setTimeout(() => {
     intro.classList.add('hide');
   }, 650);
@@ -806,7 +815,7 @@ async function toggleMusic() {
 
     } catch (error) {
       alert(
-        'Не удалось включить музыку. Проверьте, что файл Christina-Perri-A-Thousand-Years.mp3 загружен в GitHub рядом с index.html.'
+        'Не удалось включить музыку. Попробуйте нажать кнопку музыки ещё раз.'
       );
     }
   } else {
