@@ -68,8 +68,7 @@ p {
   position: fixed;
   inset: 0;
   z-index: 1000;
-  background:
-    radial-gradient(circle at center, #fffdf9, #f1e5d8);
+  background: radial-gradient(circle at center, #fffdf9, #f1e5d8);
   display: flex;
   justify-content: center;
   align-items: center;
@@ -549,7 +548,7 @@ footer p {
   filter: drop-shadow(0 2px 4px #b85d6840);
 }
 
-/* КНОПКА МУЗЫКИ */
+/* КНОПКА И ПЛЕЕР SPOTIFY */
 
 .music-button {
   position: fixed;
@@ -557,7 +556,7 @@ footer p {
   bottom: 22px;
   width: 48px;
   height: 48px;
-  z-index: 200;
+  z-index: 202;
   border-radius: 50%;
   border: 1px solid #c5a77d;
   background: #fffaf4;
@@ -565,6 +564,7 @@ footer p {
   font-size: 21px;
   box-shadow: 0 4px 15px #493b3520;
   cursor: pointer;
+  transition: .3s;
 }
 
 .music-button.playing {
@@ -577,14 +577,30 @@ footer p {
   }
 }
 
-#youtubePlayer {
+#spotifyPlayer {
+  display: none;
   position: fixed;
-  width: 1px;
-  height: 1px;
-  left: -10px;
-  bottom: -10px;
-  opacity: 0;
-  pointer-events: none;
+  z-index: 201;
+  right: 16px;
+  bottom: 82px;
+  width: min(320px, calc(100vw - 32px));
+  height: 152px;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 8px 30px #493b3530;
+  background: #fff;
+}
+
+#spotifyPlayer.visible {
+  display: block;
+  animation: appear .35s ease;
+}
+
+#spotifyPlayer iframe {
+  display: block;
+  width: 100%;
+  height: 152px;
+  border: 0;
 }
 
 /* ПОЯВЛЕНИЕ БЛОКОВ */
@@ -812,13 +828,23 @@ footer p {
 </svg>
 <div id="runningHeart">❤️</div>
 
-<!-- МУЗЫКА -->
+<!-- КНОПКА МУЗЫКИ -->
 <button class="music-button" id="musicButton"
-        onclick="toggleMusic()" aria-label="Включить музыку">
+        onclick="toggleMusic()" aria-label="Открыть музыкальный плеер">
   ♫
 </button>
 
-<div id="youtubePlayer"></div>
+<!-- ВСТРОЕННЫЙ ПЛЕЕР SPOTIFY -->
+<div id="spotifyPlayer">
+  <iframe
+    src="https://open.spotify.com/embed/track/2UxT6MB4rniAoHccm17kWB?utm_source=generator&theme=0"
+    width="100%"
+    height="152"
+    frameborder="0"
+    allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+    loading="lazy">
+  </iframe>
+</div>
 
 <script>
 /* ОТКРЫТИЕ ПРИГЛАШЕНИЯ */
@@ -832,41 +858,26 @@ function openInvitation() {
   }, 650);
 }
 
-/* МУЗЫКА: CHRISTINA PERRI — A THOUSAND YEARS */
+/* SPOTIFY — ВСТРОЕННЫЙ ПЛЕЕР */
 
-const youtubeVideoId = 'rtOvBOTyX00';
-let musicPlaying = false;
+let musicPlayerVisible = false;
 
 function toggleMusic() {
+  const player = document.getElementById('spotifyPlayer');
   const button = document.getElementById('musicButton');
-  const player = document.getElementById('youtubePlayer');
 
-  if (!musicPlaying) {
-    player.innerHTML = '';
+  musicPlayerVisible = !musicPlayerVisible;
 
-    const iframe = document.createElement('iframe');
-    iframe.width = '1';
-    iframe.height = '1';
-    iframe.allow = 'autoplay; encrypted-media';
-    iframe.src =
-      'https://www.youtube-nocookie.com/embed/' +
-      youtubeVideoId +
-      '?autoplay=1&loop=1&playlist=' +
-      youtubeVideoId +
-      '&controls=0&playsinline=1';
-
-    player.appendChild(iframe);
-
-    musicPlaying = true;
+  if (musicPlayerVisible) {
+    player.classList.add('visible');
     button.classList.add('playing');
-    button.innerHTML = 'Ⅱ';
-    button.setAttribute('aria-label', 'Остановить музыку');
+    button.innerHTML = '×';
+    button.setAttribute('aria-label', 'Скрыть музыкальный плеер');
   } else {
-    player.innerHTML = '';
-    musicPlaying = false;
+    player.classList.remove('visible');
     button.classList.remove('playing');
     button.innerHTML = '♫';
-    button.setAttribute('aria-label', 'Включить музыку');
+    button.setAttribute('aria-label', 'Открыть музыкальный плеер');
   }
 }
 
@@ -1007,5 +1018,3 @@ moveRunningHeart();
 
 </body>
 </html>
-
-
