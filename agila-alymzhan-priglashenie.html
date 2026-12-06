@@ -256,6 +256,18 @@ section{position:relative}
 @media(max-width:600px){.wedding-arch{width:90vw;height:78vh;top:46%}.wedding-curtain{width:20%;opacity:.3}.opening-kicker{top:-28px;font-size:7px;letter-spacing:1.7px}.opening-kicker:before,.opening-kicker:after{width:12px;margin:0 5px}.wedding-petal{font-size:15px}}
 @media(prefers-reduced-motion:reduce){.wedding-petal,.opening-kicker{animation:none;opacity:.5}}
 
+
+/* Жұптың фотосы басты беттегі есімдердің жанында */
+.hero-photo-inner{background:#351321;isolation:isolate}
+.hero-couple-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 42%;display:block;z-index:0;filter:saturate(.9) contrast(1.04);animation:heroPhotoArrive 1.8s cubic-bezier(.2,.7,.2,1) both}
+.hero-photo-vignette{position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,#160b1210 45%,#160b12aa 100%),linear-gradient(90deg,#35132122,transparent 35%,#35132122);pointer-events:none}
+.hero-photo-inner:before{z-index:2;pointer-events:none}
+.hero-photo-inner:after{z-index:2;opacity:.35;pointer-events:none}
+.hero-photo-inner .art-caption{z-index:3;text-shadow:0 2px 10px #000}
+@keyframes heroPhotoArrive{from{opacity:0;transform:scale(1.12);filter:blur(8px) saturate(.65)}to{opacity:1;transform:scale(1);filter:blur(0) saturate(.9) contrast(1.04)}}
+@media(max-width:760px){.hero-photo-inner .art-caption span{font-size:8px}.hero-couple-photo{object-position:center 38%}}
+@media(prefers-reduced-motion:reduce){.hero-couple-photo{animation:none}}
+
 </style>
 </head>
 <body>
@@ -328,7 +340,7 @@ section{position:relative}
     <p class="hero-note">Біз бір-бірімізді таңдадық — бүгін де, ертең де, мәңгілікке. Өміріміздегі осы ерекше сәттің куәсі болып, қуанышымызды бөліссеңіздер, біз үшін үлкен бақыт.</p>
   </div>
   <div class="hero-art">
-    <div class="art-inner"><div class="art-heart">♥</div><div class="art-caption"><span>АГИЛА × АЛЫМЖАН</span><span>№ 001 · МАХАББАТ</span></div></div>
+    <div class="art-inner hero-photo-inner"><img class="hero-couple-photo" src="agila-photo.jpg.JPG" alt="Агила мен Алымжанның бірге түскен суреті"><div class="hero-photo-vignette"></div><div class="art-caption"><span>АГИЛА × АЛЫМЖАН</span><span>03.03.2027</span></div></div>
   </div>
   <div class="side-label mono">ЕСТЕ ҚАЛАР КҮН — 03.03.2027</div>
   <div class="scroll-cue mono">ТОЛЫҒЫРАҚ ОҚУ ҮШІН ТӨМЕН ЖЫЛЖЫТЫҢЫЗ</div>
