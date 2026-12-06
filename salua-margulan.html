@@ -2,237 +2,228 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#4b1024">
-<title>Салуа & Маргулан | 03.03.2027</title>
-<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#170d12">
+<title>Салуа × Маргулан — 03.03.2027</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
 <style>
-:root{--wine:#54152c;--burgundy:#741f3c;--ruby:#a83250;--rose:#d98b9c;--cream:#fff7f3;--gold:#c8a36a;--ink:#45232e}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{background:var(--cream);color:var(--ink);font-family:'Cormorant Garamond',serif;overflow-x:hidden}
-section{position:relative;padding:86px 20px;text-align:center;overflow:hidden}
-.script{font-family:'Great Vibes',cursive;font-weight:400;color:var(--ruby)}
-.kicker{font:10px 'Montserrat',sans-serif;letter-spacing:4px;text-transform:uppercase;color:var(--gold);margin-bottom:20px}
-h1,h2,h3{font-weight:400}
-p{line-height:1.7}
-#intro{position:fixed;inset:0;z-index:1000;display:flex;align-items:center;justify-content:center;flex-direction:column;background:radial-gradient(circle,#7d2947,#350b1c);transition:opacity 1s,visibility 1s}
-#intro.hide{opacity:0;visibility:hidden;pointer-events:none}
-.intro-caption{font:10px 'Montserrat',sans-serif;letter-spacing:3px;color:#f5d9d8;margin-top:30px;animation:softPulse 2s infinite}
-.envelope-wrap{cursor:pointer;text-align:center;animation:float 4s ease-in-out infinite}
-.envelope{position:relative;width:280px;height:180px;margin:auto;background:#f2d9d5;box-shadow:0 22px 55px #17030d88;border-radius:4px}
-.envelope:before{content:"";position:absolute;inset:0;border-left:140px solid transparent;border-right:140px solid transparent;border-top:105px solid #dfb9b9;transform-origin:top;transition:transform .9s;z-index:3}
-.envelope:after{content:"";position:absolute;bottom:0;left:0;border-left:140px solid transparent;border-right:140px solid transparent;border-bottom:98px solid #e8c8c4;z-index:2}
-.envelope-inner{position:absolute;inset:12px;border:1px solid #c69a82;display:flex;align-items:center;justify-content:center;flex-direction:column;color:var(--wine)}
-.seal{position:absolute;z-index:4;left:50%;top:57%;transform:translate(-50%,-50%);width:53px;height:53px;border-radius:50%;background:var(--burgundy);color:#ffe8e3;display:grid;place-items:center;font-size:27px;box-shadow:0 4px 12px #54152c55}
-#intro.open .envelope:before{transform:rotateX(180deg)}
-.hero{min-height:100svh;display:flex;align-items:center;justify-content:center;flex-direction:column;color:#fff4ef;background:radial-gradient(ellipse at 50% 42%,#8a3451 0,#5b1831 48%,#310b1b 100%);padding-top:70px}
-.hero:before,.hero:after{content:"";position:absolute;width:260px;height:260px;border:1px solid #d7b17b55;border-radius:50%;pointer-events:none}
-.hero:before{top:-120px;left:-120px}.hero:after{right:-130px;bottom:-130px}
-.hero-frame{position:absolute;inset:20px;border:1px solid #d8b77c77;pointer-events:none}
-.hero-kicker{font:10px 'Montserrat',sans-serif;letter-spacing:5px;color:#e8c995;margin-bottom:26px}
-.hero-ornament{font-size:34px;color:#e5bd83;margin-bottom:12px}
-.hero-names{font:clamp(64px,14vw,100px)/.95 'Great Vibes',cursive;color:#fff0e9;text-shadow:0 5px 20px #22071266}
-.amp{font:36px 'Cormorant Garamond',serif;color:#e7c58f;margin:8px 0}
-.hero-date{font:12px 'Montserrat',sans-serif;letter-spacing:5px;color:#f0d6c4;margin-top:32px}
-.hero-tag{font:italic 24px 'Cormorant Garamond',serif;color:#e8c995;margin-top:14px}
-.scroll{position:absolute;bottom:28px;font:9px 'Montserrat',sans-serif;letter-spacing:3px;color:#e7c9bb}
-.intro-section{background:var(--cream)}
-.intro-section p{max-width:560px;margin:25px auto 0;font-size:23px;color:#75545d}
-.big-script{font-size:clamp(42px,9vw,58px)}
-.heart-divider{color:var(--ruby);font-size:24px;margin:26px auto;letter-spacing:12px}
-.date-section{background:linear-gradient(145deg,#f3e2df,#f9efeb)}
-.date-number{font:clamp(72px,16vw,110px)/1 'Great Vibes',cursive;color:var(--burgundy);margin:20px 0}
-.date-month{font:12px 'Montserrat',sans-serif;letter-spacing:5px;color:#76515c}
-.date-time{font-size:25px;margin-top:20px;color:#80505e}
-.countdown{background:#fff9f6}
-.countdown h2{font-size:52px;margin-bottom:32px}
-.timer{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
-.timer-item{min-width:72px;padding:17px 10px;border:1px solid #d8b7a0;background:#fffdfb}
-.timer-item strong{display:block;font:26px 'Montserrat',sans-serif;color:var(--burgundy);font-weight:400}
-.timer-item span{display:block;font:8px 'Montserrat',sans-serif;letter-spacing:1px;color:#8b6c70;margin-top:8px}
-.venue{background:linear-gradient(145deg,#4c1026,#741f3c);color:#fff2ec}
-.venue .kicker{color:#e7c38c}
-.venue h2{font-size:54px;color:#fff0e8;margin-bottom:30px}
-.venue-card{max-width:410px;margin:auto;padding:38px 24px;background:#fff7f1;color:var(--ink);border:1px solid var(--gold);outline:1px solid #c8a36a88;outline-offset:7px;box-shadow:0 20px 50px #21061155;opacity:0;transform:translateY(25px);transition:1s}
-.venue-card.visible{opacity:1;transform:none}
-.venue-icon{font-size:30px;color:var(--ruby)}
-.venue-name{font-size:44px;margin:12px 0;color:var(--burgundy)}
-.venue-address{font-size:20px;color:#795b60;margin:18px 0 26px}
-.map-link,.send-button{display:inline-block;background:var(--burgundy);color:white;text-decoration:none;border:0;padding:15px 25px;font:10px 'Montserrat',sans-serif;letter-spacing:2px;cursor:pointer}
-.rsvp{background:#fff8f4}
-.rsvp h2{font-size:55px;margin-bottom:12px}
-.rsvp-desc{font-size:20px;color:#795b60;margin-bottom:30px}
-.rsvp-box{max-width:460px;margin:auto;text-align:left}
-.option{display:flex;align-items:center;gap:12px;padding:17px 15px;border:1px solid #e1c8bf;background:#fffdfb;margin-bottom:12px;font-size:19px;cursor:pointer}
-.option input{accent-color:var(--burgundy);width:17px;height:17px}
-.guest-count{display:none;margin:22px 0}
-.guest-count label{display:block;font:10px 'Montserrat',sans-serif;letter-spacing:2px;color:#795b60;margin-bottom:12px}
-.guest-count select{width:100%;padding:14px;border:1px solid #d8b7a0;background:white;font:17px 'Cormorant Garamond',serif;color:var(--ink)}
-.send-button{width:100%;margin-top:18px}
-.note{text-align:center;font-size:16px;color:#9b7d7e;margin-top:20px}
-footer{padding:58px 20px;text-align:center;background:#350b1b;color:#fff0e8}
-footer .script{font-size:52px;color:#f2d0c6}
-footer p{font:9px 'Montserrat',sans-serif;letter-spacing:3px;color:#d7b78d;margin-top:15px}
-.floating-heart{position:fixed;top:-35px;z-index:80;pointer-events:none;color:#c65370;text-shadow:0 2px 8px #68152c44;animation:fall linear forwards}
-@keyframes fall{to{transform:translateY(110vh) rotate(240deg);opacity:0}}
-@keyframes float{50%{transform:translateY(-9px)}}
-@keyframes softPulse{50%{opacity:.55}}
-.reveal{opacity:0;transform:translateY(25px);transition:1s}
-.reveal.visible{opacity:1;transform:none}
-.music-button{position:fixed;right:19px;bottom:20px;z-index:200;width:49px;height:49px;border-radius:50%;border:1px solid var(--gold);background:#fff7f1;color:var(--burgundy);font-size:21px;box-shadow:0 5px 18px #350b1b30;cursor:pointer}
-.music-button.playing{animation:ring 2s infinite}
-@keyframes ring{50%{box-shadow:0 0 0 9px #d98b9c33}}
-#runner{position:fixed;z-index:90;pointer-events:none;font-size:22px;filter:drop-shadow(0 2px 5px #68152c55);transform:translate(-50%,-50%)}
-@media(max-width:480px){section{padding:72px 18px}.envelope{transform:scale(.92)}.timer{gap:7px}.timer-item{min-width:64px;padding:13px 7px}.hero-frame{inset:12px}}
-@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
+:root{--night:#170d12;--wine:#64152e;--red:#c52e4d;--paper:#f4eee7;--muted:#b6a6a1;--gold:#d4b27d;--line:#ffffff25}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--night);color:var(--paper);font-family:Manrope,sans-serif;overflow-x:hidden}button,a{font:inherit}a{color:inherit}
+#progress{position:fixed;z-index:80;top:0;left:0;height:3px;width:0;background:var(--red)}
+.noise{position:fixed;inset:0;pointer-events:none;z-index:60;opacity:.08;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.45'/%3E%3C/svg%3E")}
+.mono{font:10px 'DM Mono',monospace;letter-spacing:2px;text-transform:uppercase}.serif{font-family:'Playfair Display',serif}.red{color:var(--red)}.gold{color:var(--gold)}
+#opening{position:fixed;inset:0;z-index:100;background:var(--night);display:grid;place-items:center;transition:opacity 1s,visibility 1s;overflow:hidden}
+#opening.closed{opacity:0;visibility:hidden;pointer-events:none}
+.opening-lines{position:absolute;inset:18px;border:1px solid #d4b27d55}
+.opening-lines:before,.opening-lines:after{content:"";position:absolute;background:var(--red);height:1px;width:35vw;top:50%;left:0;transform-origin:left;animation:lineIn 1.5s ease both}
+.opening-lines:after{left:auto;right:0;transform-origin:right}
+.opening-content{position:relative;text-align:center;padding:30px;z-index:2}
+.opening-symbol{font:italic 100px 'Playfair Display',serif;color:var(--red);line-height:1}
+.opening-title{font:clamp(42px,9vw,72px) 'Playfair Display',serif;margin:10px 0 24px}
+.opening-sub{color:var(--muted);margin-bottom:35px}
+.enter{border:1px solid var(--gold);background:transparent;color:var(--paper);padding:17px 26px;cursor:pointer;letter-spacing:2px;transition:.3s}
+.enter:hover{background:var(--gold);color:var(--night)}
+.enter span{color:var(--red);margin-left:12px}
+@keyframes lineIn{from{width:0}to{width:35vw}}
+.hero{min-height:100svh;position:relative;display:grid;grid-template-columns:1fr 1.15fr;align-items:center;padding:8vw 9vw 7vw;background:radial-gradient(ellipse at 70% 48%,#491626 0,#241018 43%,#170d12 75%);overflow:hidden}
+.hero:after{content:"";position:absolute;width:min(62vw,720px);aspect-ratio:1;border:1px solid #d4b27d35;border-radius:50%;right:-9%;top:8%;box-shadow:0 0 0 36px #d4b27d08,0 0 0 72px #d4b27d06}
+.hero-left{position:relative;z-index:2}.eyebrow{color:var(--gold);margin-bottom:28px}
+.hero h1{font:clamp(72px,12vw,166px)/.82 'Playfair Display',serif;letter-spacing:-.07em;margin:0}
+.hero h1 em{font-weight:500;color:var(--red);display:block;margin-left:10vw}
+.hero-cross{font:italic 38px 'Playfair Display',serif;color:var(--gold);margin:20px 0 14px 4vw}
+.hero-date{font:clamp(13px,1.3vw,17px) 'DM Mono',monospace;letter-spacing:5px;margin-top:45px;color:#e8d8ce}
+.hero-note{color:var(--muted);font-size:13px;max-width:290px;line-height:1.8;margin-top:18px}
+.hero-art{position:relative;z-index:1;justify-self:center;width:min(39vw,470px);aspect-ratio:.78;transform:rotate(3deg);border:1px solid #d4b27d88;padding:13px;background:#53162a;box-shadow:22px 30px 70px #0008}
+.art-inner{height:100%;position:relative;overflow:hidden;background:linear-gradient(150deg,#9c2847,#4c1026 65%,#1c0c14);display:grid;place-items:center}
+.art-inner:before{content:"";position:absolute;width:78%;aspect-ratio:1;border:1px solid #e4c18b99;border-radius:50%;box-shadow:0 0 0 18px #e4c18b12,0 0 0 38px #e4c18b0c}
+.art-inner:after{content:"";position:absolute;width:1px;height:120%;background:#e4c18b55;transform:rotate(38deg)}
+.art-heart{font:clamp(130px,24vw,260px)/1 'Playfair Display',serif;color:#f1c8b8;text-shadow:0 10px 50px #170d1288;z-index:1;transform:rotate(-10deg)}
+.art-caption{position:absolute;z-index:2;bottom:22px;left:20px;right:20px;display:flex;justify-content:space-between;color:#f7e7d8}
+.art-caption span{font:9px 'DM Mono',monospace;letter-spacing:2px}
+.side-label{position:absolute;right:24px;top:50%;writing-mode:vertical-rl;color:#a98b82}
+.scroll-cue{position:absolute;bottom:28px;left:9vw;color:var(--muted);display:flex;gap:14px;align-items:center}
+.scroll-cue:before{content:"";height:1px;width:48px;background:var(--red)}
+section{position:relative}
+.statement{background:var(--paper);color:var(--night);padding:130px 10vw 140px;display:grid;grid-template-columns:.7fr 1.3fr;gap:7vw;align-items:start}
+.section-index{color:var(--red);padding-top:12px}
+.statement h2{font:clamp(38px,6.3vw,82px)/1.1 'Playfair Display',serif;letter-spacing:-.04em;margin:0}
+.statement h2 em{color:var(--red);font-weight:500}
+.statement p{max-width:570px;font-size:16px;line-height:2;color:#675b59;margin:32px 0 0}
+.signature{font:italic 28px 'Playfair Display',serif;color:var(--wine);margin-top:32px}
+.date-panel{padding:120px 8vw;background:#211018;overflow:hidden}
+.date-panel:before{content:"03";position:absolute;right:-2vw;top:-9vw;font:clamp(240px,46vw,650px)/1 'Playfair Display',serif;color:#ffffff06;letter-spacing:-.1em}
+.date-head{position:relative;display:flex;justify-content:space-between;align-items:end;border-bottom:1px solid var(--line);padding-bottom:26px}
+.date-head h2{font:clamp(42px,7vw,88px) 'Playfair Display',serif;margin:0}
+.date-head p{color:var(--gold);margin:0}
+.date-grid{position:relative;display:grid;grid-template-columns:1fr 1fr 1fr;gap:20px;padding-top:46px}
+.date-cell{border-left:1px solid #d4b27d55;padding:8px 24px}
+.date-cell strong{font:clamp(42px,6vw,76px) 'Playfair Display',serif;display:block;color:var(--paper);font-weight:500}
+.date-cell span{color:var(--muted);font:10px 'DM Mono',monospace;letter-spacing:2px}
+.count-area{background:var(--red);color:#fff4ec;padding:95px 8vw;display:flex;align-items:center;justify-content:space-between;gap:35px}
+.count-area h2{font:clamp(34px,5vw,62px) 'Playfair Display',serif;margin:0;max-width:340px}
+.countdown{display:flex;gap:clamp(12px,3vw,38px);flex-wrap:wrap}
+.count-unit{text-align:center;min-width:60px}
+.count-unit b{display:block;font:clamp(34px,5vw,58px) 'Playfair Display',serif;font-weight:500}
+.count-unit span{font:9px 'DM Mono',monospace;letter-spacing:2px}
+.venue{padding:125px 9vw;background:var(--paper);color:var(--night);display:grid;grid-template-columns:1fr 1fr;gap:8vw;align-items:center}
+.venue h2{font:clamp(50px,7vw,88px)/1 'Playfair Display',serif;margin:20px 0}
+.venue h2 em{color:var(--red)}
+.venue-intro{color:#786966;line-height:1.9;max-width:360px}
+.venue-card{background:#241018;color:var(--paper);padding:42px 38px;position:relative;box-shadow:16px 18px 0 #c52e4d}
+.venue-card:before{content:"";position:absolute;inset:12px;border:1px solid #d4b27d55;pointer-events:none}
+.venue-card .mono{color:var(--gold)}
+.venue-card h3{font:clamp(35px,4.5vw,58px) 'Playfair Display',serif;margin:26px 0 12px}
+.venue-card p{color:#c8b7b0;line-height:1.8}
+.map-button{display:inline-block;margin-top:25px;padding:15px 20px;background:var(--red);text-decoration:none;color:white;font:10px 'DM Mono',monospace;letter-spacing:2px;transition:.3s}
+.map-button:hover{background:var(--gold);color:var(--night)}
+.rsvp{padding:125px 8vw;background:#170d12}
+.rsvp-layout{display:grid;grid-template-columns:1fr 1fr;gap:8vw;align-items:start}
+.rsvp h2{font:clamp(48px,7vw,90px)/1 'Playfair Display',serif;margin:20px 0}
+.rsvp-copy{color:var(--muted);line-height:1.9;max-width:370px}
+.rsvp-form{border-top:1px solid var(--line)}
+.choice{display:flex;align-items:center;gap:15px;padding:22px 0;border-bottom:1px solid var(--line);cursor:pointer;color:#e9ddd6}
+.choice input{appearance:none;width:17px;height:17px;border:1px solid var(--gold);border-radius:50%;position:relative;flex:none}
+.choice input:checked:after{content:"";position:absolute;inset:4px;background:var(--red);border-radius:50%}
+.guest-select{display:none;margin-top:24px}
+.guest-select label{display:block;color:var(--gold);margin-bottom:12px}
+.guest-select select{width:100%;padding:15px;background:#26151d;color:var(--paper);border:1px solid #8d5969;font:14px Manrope}
+.send{margin-top:24px;width:100%;padding:18px;background:var(--red);border:0;color:white;font:10px 'DM Mono',monospace;letter-spacing:2px;cursor:pointer;transition:.25s}
+.send:hover{background:var(--gold);color:var(--night)}
+.rsvp-foot{color:#927e7e;font-size:12px;margin-top:20px}
+.footer{padding:60px 8vw 35px;background:#0e080b;border-top:1px solid var(--line)}
+.footer-top{display:flex;justify-content:space-between;align-items:end;gap:20px}
+.footer-names{font:clamp(35px,6vw,72px) 'Playfair Display',serif}
+.footer-names em{color:var(--red);font-weight:500}
+.footer-date{text-align:right;color:var(--gold)}
+.footer-bottom{margin-top:55px;border-top:1px solid var(--line);padding-top:18px;display:flex;justify-content:space-between;color:#88777a}
+.music{position:fixed;right:22px;bottom:22px;z-index:90;width:52px;height:52px;border-radius:50%;border:1px solid var(--gold);background:#241018;color:var(--gold);cursor:pointer;box-shadow:0 8px 25px #0008}
+.music.playing:before{content:"";position:absolute;inset:-6px;border:1px solid var(--red);border-radius:50%;animation:pulse 1.8s infinite}
+@keyframes pulse{to{transform:scale(1.35);opacity:0}}
+.reveal{opacity:0;transform:translateY(35px);transition:opacity .9s,transform .9s}.reveal.show{opacity:1;transform:none}
+.floating{position:fixed;z-index:50;pointer-events:none;color:#df7184;animation:rise linear forwards;text-shadow:0 0 15px #c52e4d55}
+@keyframes rise{to{transform:translateY(-110vh) rotate(35deg);opacity:0}}
+@media(max-width:760px){
+.hero{grid-template-columns:1fr;padding:100px 8vw 100px;gap:50px}.hero h1{font-size:clamp(78px,20vw,130px)}.hero h1 em{margin-left:15vw}.hero-art{width:min(65vw,340px);justify-self:end;margin-right:8vw}.side-label{right:12px}.statement{grid-template-columns:1fr;gap:28px;padding:90px 8vw}.date-panel{padding:90px 8vw}.date-head{display:block}.date-head p{margin-top:15px}.date-grid{gap:8px}.date-cell{padding:8px 12px}.count-area{display:block;padding:75px 8vw}.countdown{margin-top:35px;justify-content:space-between;gap:12px}.venue{grid-template-columns:1fr;padding:90px 8vw;gap:42px}.rsvp{padding:90px 8vw}.rsvp-layout{grid-template-columns:1fr;gap:45px}.footer-top{display:block}.footer-date{text-align:left;margin-top:18px}.footer-bottom{display:block;line-height:2.2}
+}
+@media(max-width:390px){.date-cell{padding:6px}.date-cell strong{font-size:38px}.date-cell span{font-size:8px;letter-spacing:1px}.count-unit{min-width:48px}.venue-card{padding:34px 25px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
-<div id="intro">
-  <div class="envelope-wrap" onclick="openInvitation()">
-    <div class="envelope"><div class="envelope-inner"><span class="script" style="font-size:32px">Салуа & Маргулан</span><span style="font:8px Montserrat,sans-serif;letter-spacing:2px;margin-top:6px">03 • 03 • 2027</span></div><div class="seal">♥</div></div>
-    <div class="intro-caption">ОТКРОЙТЕ НАШЕ ПРИГЛАШЕНИЕ</div>
+<div id="progress"></div><div class="noise"></div>
+<div id="opening">
+  <div class="opening-lines"></div>
+  <div class="opening-content">
+    <div class="opening-symbol">S<span style="font-size:.55em;color:#d4b27d">&</span>M</div>
+    <div class="opening-title">Одна история.<br><i class="red">Две судьбы.</i></div>
+    <div class="opening-sub mono">САЛУА И МАРГУЛАН · 03.03.2027</div>
+    <button class="enter mono" onclick="enterInvitation()">ВОЙТИ В НАШУ ИСТОРИЮ <span>↗</span></button>
   </div>
 </div>
-<audio id="weddingAudio" preload="none" loop><source src="Christina-Perri-A-Thousand-Years.mp3.mp3" type="audio/mpeg"></audio>
+<audio id="audio" preload="none" loop><source src="Christina-Perri-A-Thousand-Years.mp3.mp3" type="audio/mpeg"></audio>
 
-<section class="hero">
-  <div class="hero-frame"></div>
-  <div class="hero-kicker">ПРИГЛАШЕНИЕ НА СВАДЬБУ</div>
-  <div class="hero-ornament">❦</div>
-  <h1 class="hero-names">Салуа</h1><div class="amp">&</div><div class="hero-names">Маргулан</div>
-  <div class="hero-date">03 • 03 • 2027</div>
-  <div class="hero-tag">История нашей любви начинается здесь</div>
-  <div class="scroll">ЛИСТАЙТЕ ВНИЗ ↓</div>
-</section>
+<header class="hero">
+  <div class="hero-left">
+    <div class="eyebrow mono">THE BEGINNING OF FOREVER · 2027</div>
+    <h1>Салуа<em>Маргулан</em></h1>
+    <div class="hero-cross">&</div>
+    <div class="hero-date">03 / 03 / 2027</div>
+    <p class="hero-note">Мы выбираем друг друга — сегодня, завтра и во все последующие дни. И будем счастливы, если вы станете частью этого момента.</p>
+  </div>
+  <div class="hero-art">
+    <div class="art-inner"><div class="art-heart">♥</div><div class="art-caption"><span>САЛУА × МАРГУЛАН</span><span>№ 001 · LOVE</span></div></div>
+  </div>
+  <div class="side-label mono">A DAY TO REMEMBER — 03.03.2027</div>
+  <div class="scroll-cue mono">ЛИСТАЙТЕ, ЧТОБЫ УЗНАТЬ БОЛЬШЕ</div>
+</header>
 
-<section class="intro-section reveal">
-  <div class="kicker">С любовью и теплом</div>
-  <h2 class="script big-script">Дорогие родные и близкие!</h2>
-  <div class="heart-divider">♡ ♥ ♡</div>
-  <p>В нашей жизни начинается новая, прекрасная глава. И мы хотим разделить этот особенный день с самыми дорогими людьми. Будем счастливы видеть вас рядом и сохранить вместе самые тёплые воспоминания.</p>
-  <div class="heart-divider">— ♥ —</div>
-  <div class="script" style="font-size:42px">С любовью, Салуа и Маргулан</div>
-</section>
-
-<section class="date-section reveal">
-  <div class="kicker">Пожалуйста, сохраните дату</div>
-  <h2 class="script big-script">День нашего счастья</h2>
-  <div class="date-number">03 • 03</div>
-  <div class="date-month">МАРТА 2027 ГОДА</div>
-  <div class="date-time">Начало торжества — 18:00</div>
-  <div class="heart-divider">♥</div>
-</section>
-
-<section class="countdown reveal">
-  <div class="kicker">До нашей встречи осталось</div>
-  <h2 class="script">Считаем дни вместе</h2>
-  <div class="timer">
-    <div class="timer-item"><strong id="days">000</strong><span>ДНЕЙ</span></div>
-    <div class="timer-item"><strong id="hours">00</strong><span>ЧАСОВ</span></div>
-    <div class="timer-item"><strong id="minutes">00</strong><span>МИНУТ</span></div>
-    <div class="timer-item"><strong id="seconds">00</strong><span>СЕКУНД</span></div>
+<section class="statement reveal">
+  <div class="section-index mono">01 / НАШЕ ПРИГЛАШЕНИЕ</div>
+  <div>
+    <h2>Некоторые моменты хочется <em>разделить</em> с самыми близкими.</h2>
+    <p>Дорогие родные и друзья! В нашей жизни начинается новая глава — день, когда две истории станут одной. Для нас будет большой радостью видеть вас рядом, чувствовать вашу поддержку и вместе наполнить этот день теплом, улыбками и любовью.</p>
+    <div class="signature">С любовью, Салуа и Маргулан</div>
   </div>
 </section>
 
-<section class="venue">
-  <div class="kicker">Будем ждать вас</div>
-  <h2 class="script">Место встречи</h2>
-  <div class="venue-card" id="venueCard">
-    <div class="venue-icon">❦</div>
-    <div class="venue-name script">Hanshaiym Hall</div>
-    <div class="heart-divider">♡ ♥ ♡</div>
-    <div class="venue-address">село Бесагаш,<br>улица Райымбек батыра, 145а</div>
-    <a class="map-link" href="https://2gis.kz/almaty/search/Hanshaiym%20Hall" target="_blank" rel="noopener">ПОСМОТРЕТЬ НА КАРТЕ</a>
+<section class="date-panel reveal">
+  <div class="date-head"><h2 class="serif">Отметьте этот день.</h2><p class="mono">SAVE THE DATE · 2027</p></div>
+  <div class="date-grid">
+    <div class="date-cell"><strong>03</strong><span>МАРТА</span></div>
+    <div class="date-cell"><strong>18:00</strong><span>НАЧАЛО ТОРЖЕСТВА</span></div>
+    <div class="date-cell"><strong>2027</strong><span>ГОД НАШЕЙ СВАДЬБЫ</span></div>
   </div>
 </section>
 
-<section class="rsvp reveal">
-  <div class="kicker">Пожалуйста, подтвердите присутствие</div>
-  <h2 class="script">Будете с нами?</h2>
-  <p class="rsvp-desc">Нам будет очень приятно разделить этот день вместе с вами.</p>
-  <div class="rsvp-box">
-    <label class="option"><input type="radio" name="attendance" value="yes" onchange="toggleGuests()"><span>❤️ Да, с удовольствием придём!</span></label>
-    <label class="option"><input type="radio" name="attendance" value="no" onchange="toggleGuests()"><span>К сожалению, не сможем прийти</span></label>
-    <div class="guest-count" id="guestCount">
-      <label for="guests">СКОЛЬКО ЧЕЛОВЕК БУДЕТ ОТ ВАШЕЙ СЕМЬИ?</label>
-      <select id="guests">
-        <option value="1">1 человек</option><option value="2">2 человека</option><option value="3">3 человека</option><option value="4">4 человека</option><option value="5">5 человек</option><option value="6">6 человек</option><option value="7">7 человек</option><option value="8">8 человек</option><option value="9">9 человек</option><option value="10">10 человек</option>
-      </select>
+<section class="count-area reveal">
+  <h2>До встречи<br><i>осталось совсем немного.</i></h2>
+  <div class="countdown">
+    <div class="count-unit"><b id="days">000</b><span>ДНЕЙ</span></div>
+    <div class="count-unit"><b id="hours">00</b><span>ЧАСОВ</span></div>
+    <div class="count-unit"><b id="minutes">00</b><span>МИНУТ</span></div>
+    <div class="count-unit"><b id="seconds">00</b><span>СЕКУНД</span></div>
+  </div>
+</section>
+
+<section class="venue reveal">
+  <div>
+    <div class="section-index mono">02 / ЛОКАЦИЯ</div>
+    <h2>Встретимся<br><em>там, где начнётся</em><br>праздник.</h2>
+    <p class="venue-intro">Будем ждать вас в красивом месте, чтобы вместе отметить начало нашей семейной истории.</p>
+  </div>
+  <div class="venue-card">
+    <div class="mono">THE WEDDING PLACE · 18:00</div>
+    <h3>Hanshaiym Hall</h3>
+    <p>село Бесагаш,<br>улица Райымбек батыра, 145а</p>
+    <a class="map-button" href="https://2gis.kz/almaty/search/Hanshaiym%20Hall" target="_blank" rel="noopener">ОТКРЫТЬ МАРШРУТ ↗</a>
+  </div>
+</section>
+
+<section class="rsvp">
+  <div class="rsvp-layout">
+    <div class="reveal">
+      <div class="section-index mono">03 / RSVP</div>
+      <h2>Ваш ответ<br><i class="red">очень важен.</i></h2>
+      <p class="rsvp-copy">Пожалуйста, сообщите, сможете ли вы разделить с нами этот день. Так мы сможем подготовить всё с заботой о каждом госте.</p>
     </div>
-    <button class="send-button" onclick="sendRSVP()">ОТПРАВИТЬ ОТВЕТ В WHATSAPP</button>
-    <div class="note">С нетерпением ждём встречи с вами ♥</div>
+    <div class="reveal">
+      <div class="rsvp-form">
+        <label class="choice"><input type="radio" name="attend" value="yes" onchange="showGuests()"><span>Да, с радостью буду с вами ❤️</span></label>
+        <label class="choice"><input type="radio" name="attend" value="no" onchange="showGuests()"><span>К сожалению, не получится</span></label>
+      </div>
+      <div class="guest-select" id="guestSelect">
+        <label class="mono" for="guestNumber">КОЛИЧЕСТВО ГОСТЕЙ ОТ ВАШЕЙ СЕМЬИ</label>
+        <select id="guestNumber"><option value="1">1 человек</option><option value="2">2 человека</option><option value="3">3 человека</option><option value="4">4 человека</option><option value="5">5 человек</option><option value="6">6 человек</option><option value="7">7 человек</option><option value="8">8 человек</option><option value="9">9 человек</option><option value="10">10 человек</option></select>
+      </div>
+      <button class="send mono" onclick="sendReply()">ОТПРАВИТЬ ОТВЕТ В WHATSAPP ↗</button>
+      <div class="rsvp-foot">Спасибо, что вы часть нашей истории.</div>
+    </div>
   </div>
 </section>
 
-<footer><div class="script">Салуа & Маргулан</div><p>03 • 03 • 2027</p><div style="color:#d7b78d;font-size:22px;margin-top:18px">♥</div></footer>
-<div id="runner">❤️</div>
-<button class="music-button" id="musicButton" onclick="toggleMusic()" aria-label="Включить музыку">♫</button>
+<footer class="footer">
+  <div class="footer-top"><div class="footer-names">Салуа <em>&</em> Маргулан</div><div class="footer-date mono">03.03.2027<br>HANSHAIYM HALL · 18:00</div></div>
+  <div class="footer-bottom mono"><span>СДЕЛАНО С ЛЮБОВЬЮ</span><span>THE BEGINNING OF FOREVER ♥</span></div>
+</footer>
 
+<button class="music" id="musicButton" onclick="toggleMusic()" aria-label="Включить музыку">♫</button>
 <script>
-const weddingAudio=document.getElementById('weddingAudio');
-const musicButton=document.getElementById('musicButton');
-function setPlaying(){musicButton.classList.add('playing');musicButton.textContent='Ⅱ';musicButton.setAttribute('aria-label','Остановить музыку')}
-function setPaused(){musicButton.classList.remove('playing');musicButton.textContent='♫';musicButton.setAttribute('aria-label','Включить музыку')}
-function openInvitation(){
-  const intro=document.getElementById('intro');intro.classList.add('open');
-  weddingAudio.play().then(setPlaying).catch(()=>{});
-  setTimeout(()=>intro.classList.add('hide'),650);
-}
-async function toggleMusic(){
-  if(weddingAudio.paused){try{await weddingAudio.play();setPlaying()}catch(error){alert('Не удалось включить музыку. Попробуйте ещё раз.')}}
-  else{weddingAudio.pause();setPaused()}
-}
-weddingAudio.addEventListener('ended',setPaused);
-
-const weddingDate=new Date('2027-03-03T18:00:00+05:00').getTime();
-function updateCountdown(){
-  const d=weddingDate-Date.now();
-  if(d<=0){['days','hours','minutes','seconds'].forEach(id=>document.getElementById(id).textContent='00');return}
-  document.getElementById('days').textContent=Math.floor(d/86400000);
-  document.getElementById('hours').textContent=String(Math.floor(d/3600000)%24).padStart(2,'0');
-  document.getElementById('minutes').textContent=String(Math.floor(d/60000)%60).padStart(2,'0');
-  document.getElementById('seconds').textContent=String(Math.floor(d/1000)%60).padStart(2,'0');
-}
-updateCountdown();setInterval(updateCountdown,1000);
-
-function toggleGuests(){
-  const selected=document.querySelector('input[name="attendance"]:checked');
-  document.getElementById('guestCount').style.display=selected&&selected.value==='yes'?'block':'none';
-}
-function sendRSVP(){
-  const selected=document.querySelector('input[name="attendance"]:checked');
-  if(!selected){alert('Пожалуйста, выберите вариант ответа ❤️');return}
-  let message;
-  if(selected.value==='yes'){
-    const count=Number(document.getElementById('guests').value);
-    const word=count===1?'человек':count>=2&&count<=4?'человека':'человек';
-    message='Здравствуйте! ❤️ Мы с радостью подтверждаем, что придём на свадьбу Салуа и Маргулана 3 марта 2027 года. От нашей семьи будет '+count+' '+word+'. До встречи!';
-  }else{
-    message='Здравствуйте! ❤️ Спасибо за приглашение на свадьбу Салуа и Маргулана 3 марта 2027 года. К сожалению, мы не сможем прийти. Желаем вам огромного счастья!';
-  }
-  window.open('https://wa.me/77760199765?text='+encodeURIComponent(message),'_blank');
-}
-
-const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting)entry.target.classList.add('visible')}),{threshold:.14});
-document.querySelectorAll('.reveal,#venueCard').forEach(el=>observer.observe(el));
-
-function createHeart(){
-  const el=document.createElement('div');el.className='floating-heart';el.textContent=Math.random()>.35?'♥':'♡';
-  el.style.left=Math.random()*100+'vw';el.style.fontSize=(12+Math.random()*18)+'px';el.style.animationDuration=(8+Math.random()*7)+'s';
-  document.body.appendChild(el);setTimeout(()=>el.remove(),16000);
-}
-setInterval(createHeart,650);
-
-function moveRunner(){
-  const max=document.documentElement.scrollHeight-innerHeight;
-  const progress=max>0?scrollY/max:0;
-  const x=50+42*Math.sin(progress*Math.PI*2);
-  const y=12+76*progress;
-  const el=document.getElementById('runner');el.style.left=x+'vw';el.style.top=y+'vh';
-}
-addEventListener('scroll',moveRunner);addEventListener('resize',moveRunner);moveRunner();
+const audio=document.getElementById('audio'),musicButton=document.getElementById('musicButton');
+function enterInvitation(){document.getElementById('opening').classList.add('closed');audio.play().then(()=>musicButton.classList.add('playing')).catch(()=>{});}
+async function toggleMusic(){if(audio.paused){try{await audio.play();musicButton.classList.add('playing');musicButton.textContent='Ⅱ'}catch(e){alert('Не удалось включить музыку. Нажмите ещё раз.')}}else{audio.pause();musicButton.classList.remove('playing');musicButton.textContent='♫'}}
+audio.addEventListener('pause',()=>{musicButton.classList.remove('playing');musicButton.textContent='♫'});
+audio.addEventListener('play',()=>{musicButton.classList.add('playing');musicButton.textContent='Ⅱ'});
+const wedding=new Date('2027-03-03T18:00:00+05:00').getTime();
+function tick(){let left=wedding-Date.now();if(left<0)left=0;document.getElementById('days').textContent=Math.floor(left/86400000);document.getElementById('hours').textContent=String(Math.floor(left/3600000)%24).padStart(2,'0');document.getElementById('minutes').textContent=String(Math.floor(left/60000)%60).padStart(2,'0');document.getElementById('seconds').textContent=String(Math.floor(left/1000)%60).padStart(2,'0')}
+tick();setInterval(tick,1000);
+function showGuests(){const v=document.querySelector('input[name="attend"]:checked');document.getElementById('guestSelect').style.display=v&&v.value==='yes'?'block':'none'}
+function sendReply(){const v=document.querySelector('input[name="attend"]:checked');if(!v){alert('Выберите, пожалуйста, вариант ответа.');return}let msg;if(v.value==='yes'){const n=Number(document.getElementById('guestNumber').value);msg='Здравствуйте! ❤️ С радостью подтверждаем присутствие на свадьбе Салуа и Маргулана 3 марта 2027 года. От нашей семьи будет '+n+' '+(n===1?'человек':n<5?'человека':'человек')+'. До встречи!'}else{msg='Здравствуйте! Спасибо за приглашение на свадьбу Салуа и Маргулана 3 марта 2027 года. К сожалению, не сможем присутствовать. Желаем вам счастья! ❤️'}window.open('https://wa.me/77760199765?text='+encodeURIComponent(msg),'_blank')}
+const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('show')}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+addEventListener('scroll',()=>{const max=document.documentElement.scrollHeight-innerHeight;document.getElementById('progress').style.width=(max?scrollY/max*100:0)+'%'},{passive:true});
+function floatHeart(){const h=document.createElement('span');h.className='floating';h.textContent=Math.random()>.5?'♥':'✦';h.style.left=Math.random()*100+'vw';h.style.bottom='-25px';h.style.fontSize=(10+Math.random()*15)+'px';h.style.animationDuration=(10+Math.random()*8)+'s';document.body.appendChild(h);setTimeout(()=>h.remove(),19000)}
+setInterval(floatHeart,1600);
 </script>
 </body>
 </html>
