@@ -174,6 +174,41 @@ section{position:relative}
 .opening-content>.opening-title{animation-delay:.3s}
 .opening-content>.opening-sub{animation-delay:.45s}
 .opening-content>.enter{animation-delay:.6s}
+
+/* Көлемді 3D неке жүзіктері: камераға жақыннан келіп, есімдердің жанына орналасады */
+.opening-ornament{display:none!important}
+.opening-content{width:min(900px,94vw);display:grid;grid-template-columns:minmax(0,1fr) 210px;grid-template-rows:auto auto auto auto;column-gap:26px;align-items:center;text-align:center}
+.opening-content>.opening-symbol{grid-column:1;grid-row:1}
+.opening-content>.opening-title{grid-column:1;grid-row:2}
+.opening-content>.opening-sub{grid-column:1;grid-row:3}
+.opening-content>.enter{grid-column:1;grid-row:4;justify-self:center}
+.opening-rings{grid-column:2;grid-row:1/5;position:relative;width:210px;height:210px;perspective:900px;transform-style:preserve-3d;animation:ringsArrive 2s cubic-bezier(.16,.78,.24,1) both;filter:drop-shadow(0 18px 24px #0008)}
+.ring{position:absolute;width:142px;height:142px;border-radius:50%;border:15px solid transparent;background:linear-gradient(#28151b,#28151b) padding-box,linear-gradient(135deg,#fff0b8 0%,#a86e2d 13%,#ffe7a0 27%,#8c5524 43%,#f9d98e 58%,#9b652e 75%,#fff0bd 100%) border-box;box-shadow:inset 0 4px 7px #fff9, inset 0 -7px 10px #12090a,0 7px 12px #0009,0 0 18px #d4b27d35;transform-style:preserve-3d}
+.ring:after{content:"";position:absolute;inset:5px;border-radius:50%;border:2px solid #fff1b866;box-shadow:inset 0 0 7px #fff7}
+.ring-bride{left:8px;top:18px;transform:rotateX(67deg) rotateZ(-28deg);z-index:2}
+.ring-groom{right:4px;bottom:13px;width:150px;height:150px;border-width:17px;transform:rotateX(67deg) rotateZ(28deg);z-index:1}
+.ring-stone{position:absolute;left:50%;top:-24px;width:29px;height:29px;transform:translateX(-50%) rotate(45deg) translateZ(14px);background:linear-gradient(135deg,#fff 0%,#eaf4ff 24%,#9db9d4 48%,#fff 70%,#9cb2c8 100%);border:2px solid #fff8;box-shadow:0 0 10px #dcecff,0 0 25px #d4b27d99;clip-path:polygon(50% 0,88% 25%,100% 65%,50% 100%,0 65%,12% 25%)}
+.ring-spark{position:absolute;right:15px;top:10px;width:8px;height:8px;background:#fff;border-radius:50%;box-shadow:0 0 8px 4px #fff9,0 0 24px 9px #d4b27d88;animation:sparkPulse 2.4s ease-in-out infinite}
+@keyframes ringsArrive{0%{opacity:0;transform:translateZ(650px) scale(3.8) rotate(-18deg);filter:blur(12px) drop-shadow(0 30px 45px #000)}58%{opacity:1;filter:blur(0) drop-shadow(0 18px 24px #0008)}78%{transform:translateZ(-15px) scale(.94) rotate(2deg)}100%{opacity:1;transform:translateZ(0) scale(1) rotate(0)}}
+@keyframes sparkPulse{0%,100%{opacity:.45;transform:scale(.7)}50%{opacity:1;transform:scale(1.35)}}
+.opening-content>.opening-symbol{animation-delay:.18s}
+.opening-content>.opening-title{animation-delay:.32s}
+.opening-content>.opening-sub{animation-delay:.46s}
+.opening-content>.enter{animation-delay:.62s}
+@media(max-width:600px){
+ .opening-content{width:94vw;grid-template-columns:1fr;grid-template-rows:auto auto auto auto auto;gap:2px;padding:22px 12px}
+ .opening-rings{grid-column:1;grid-row:1;width:150px;height:128px;justify-self:center;transform-origin:center;scale:.78;margin-bottom:2px}
+ .ring{width:108px;height:108px;border-width:12px}
+ .ring-bride{left:8px;top:10px}
+ .ring-groom{right:4px;bottom:2px;width:114px;height:114px;border-width:13px}
+ .ring-stone{width:23px;height:23px;top:-19px}
+ .opening-content>.opening-symbol{grid-column:1;grid-row:2;font-size:76px}
+ .opening-content>.opening-title{grid-column:1;grid-row:3;font-size:clamp(38px,10vw,54px)}
+ .opening-content>.opening-sub{grid-column:1;grid-row:4;font-size:9px;margin-bottom:22px}
+ .opening-content>.enter{grid-column:1;grid-row:5}
+}
+@media(prefers-reduced-motion:reduce){.opening-rings{animation:none;opacity:1;transform:none}.ring-spark{animation:none}}
+
 /* Үлкен, бұтақ тәрізді қазақы ою: өсіп, қайта жиналатын анимация */
 .opening-ornament{width:clamp(190px,36vw,480px);height:clamp(260px,56svh,560px);opacity:1;filter:drop-shadow(0 0 10px #d4b27d22);animation:none}
 .opening-ornament svg{width:100%;height:100%;overflow:visible}
@@ -213,51 +248,16 @@ section{position:relative}
 <div id="progress"></div><div class="noise"></div>
 <div id="opening">
   <div class="opening-lines"></div>
-  <div class="opening-ornament tl" aria-hidden="true"><svg viewBox="0 0 240 400" role="presentation">
-<path class="stem" d="M12 390 C42 350 22 320 58 286 C92 254 42 226 78 188 C112 151 65 124 104 91 C130 69 151 49 151 10"/>
-<path class="sprig" d="M48 300 C20 295 8 270 17 246 C42 250 57 271 48 300Z M58 285 C80 280 94 260 89 239 C68 243 53 262 58 285Z"/>
-<path class="sprig" d="M70 205 C43 197 34 174 45 153 C68 162 80 183 70 205Z M81 190 C105 181 116 160 107 140 C85 149 73 169 81 190Z"/>
-<path class="sprig" d="M98 112 C79 100 78 79 94 63 C112 77 116 98 98 112Z M111 96 C135 92 149 74 145 54 C122 57 107 74 111 96Z"/>
-<path class="curl" d="M18 350 C-1 332 5 305 29 300 C48 296 59 314 48 327 C40 337 25 330 29 319"/>
-<path class="curl" d="M112 154 C139 158 158 142 151 122 C146 108 127 111 128 124 C129 132 139 133 142 127"/>
-<path class="curl" d="M148 28 C174 6 203 18 199 42 C196 60 174 62 170 47 C167 37 180 31 187 38"/>
-<path class="bud" d="M35 365 C20 350 24 335 39 326 C54 340 52 355 35 365Z M39 326 C43 311 56 304 68 310 C65 327 53 335 39 326Z"/>
-</svg></div>
-  <div class="opening-ornament tr" aria-hidden="true"><svg viewBox="0 0 240 400" role="presentation">
-<path class="stem" d="M12 390 C42 350 22 320 58 286 C92 254 42 226 78 188 C112 151 65 124 104 91 C130 69 151 49 151 10"/>
-<path class="sprig" d="M48 300 C20 295 8 270 17 246 C42 250 57 271 48 300Z M58 285 C80 280 94 260 89 239 C68 243 53 262 58 285Z"/>
-<path class="sprig" d="M70 205 C43 197 34 174 45 153 C68 162 80 183 70 205Z M81 190 C105 181 116 160 107 140 C85 149 73 169 81 190Z"/>
-<path class="sprig" d="M98 112 C79 100 78 79 94 63 C112 77 116 98 98 112Z M111 96 C135 92 149 74 145 54 C122 57 107 74 111 96Z"/>
-<path class="curl" d="M18 350 C-1 332 5 305 29 300 C48 296 59 314 48 327 C40 337 25 330 29 319"/>
-<path class="curl" d="M112 154 C139 158 158 142 151 122 C146 108 127 111 128 124 C129 132 139 133 142 127"/>
-<path class="curl" d="M148 28 C174 6 203 18 199 42 C196 60 174 62 170 47 C167 37 180 31 187 38"/>
-<path class="bud" d="M35 365 C20 350 24 335 39 326 C54 340 52 355 35 365Z M39 326 C43 311 56 304 68 310 C65 327 53 335 39 326Z"/>
-</svg></div>
-  <div class="opening-ornament bl" aria-hidden="true"><svg viewBox="0 0 240 400" role="presentation">
-<path class="stem" d="M12 390 C42 350 22 320 58 286 C92 254 42 226 78 188 C112 151 65 124 104 91 C130 69 151 49 151 10"/>
-<path class="sprig" d="M48 300 C20 295 8 270 17 246 C42 250 57 271 48 300Z M58 285 C80 280 94 260 89 239 C68 243 53 262 58 285Z"/>
-<path class="sprig" d="M70 205 C43 197 34 174 45 153 C68 162 80 183 70 205Z M81 190 C105 181 116 160 107 140 C85 149 73 169 81 190Z"/>
-<path class="sprig" d="M98 112 C79 100 78 79 94 63 C112 77 116 98 98 112Z M111 96 C135 92 149 74 145 54 C122 57 107 74 111 96Z"/>
-<path class="curl" d="M18 350 C-1 332 5 305 29 300 C48 296 59 314 48 327 C40 337 25 330 29 319"/>
-<path class="curl" d="M112 154 C139 158 158 142 151 122 C146 108 127 111 128 124 C129 132 139 133 142 127"/>
-<path class="curl" d="M148 28 C174 6 203 18 199 42 C196 60 174 62 170 47 C167 37 180 31 187 38"/>
-<path class="bud" d="M35 365 C20 350 24 335 39 326 C54 340 52 355 35 365Z M39 326 C43 311 56 304 68 310 C65 327 53 335 39 326Z"/>
-</svg></div>
-  <div class="opening-ornament br" aria-hidden="true"><svg viewBox="0 0 240 400" role="presentation">
-<path class="stem" d="M12 390 C42 350 22 320 58 286 C92 254 42 226 78 188 C112 151 65 124 104 91 C130 69 151 49 151 10"/>
-<path class="sprig" d="M48 300 C20 295 8 270 17 246 C42 250 57 271 48 300Z M58 285 C80 280 94 260 89 239 C68 243 53 262 58 285Z"/>
-<path class="sprig" d="M70 205 C43 197 34 174 45 153 C68 162 80 183 70 205Z M81 190 C105 181 116 160 107 140 C85 149 73 169 81 190Z"/>
-<path class="sprig" d="M98 112 C79 100 78 79 94 63 C112 77 116 98 98 112Z M111 96 C135 92 149 74 145 54 C122 57 107 74 111 96Z"/>
-<path class="curl" d="M18 350 C-1 332 5 305 29 300 C48 296 59 314 48 327 C40 337 25 330 29 319"/>
-<path class="curl" d="M112 154 C139 158 158 142 151 122 C146 108 127 111 128 124 C129 132 139 133 142 127"/>
-<path class="curl" d="M148 28 C174 6 203 18 199 42 C196 60 174 62 170 47 C167 37 180 31 187 38"/>
-<path class="bud" d="M35 365 C20 350 24 335 39 326 C54 340 52 355 35 365Z M39 326 C43 311 56 304 68 310 C65 327 53 335 39 326Z"/>
-</svg></div>
   <div class="opening-content">
     <div class="opening-symbol">A<span style="font-size:.55em;color:#d4b27d">&</span>A</div>
     <div class="opening-title">Бір тарих.<br><i class="red">Екі тағдыр.</i></div>
     <div class="opening-sub mono">АҒИЛА МЕН АЛЫМЖАН · 03.03.2027</div>
     <button class="enter mono" onclick="enterInvitation()">ТАРИХЫМЫЗҒА ЕНУ <span>↗</span></button>
+    <div class="opening-rings" aria-hidden="true">
+      <div class="ring ring-bride"><span class="ring-stone"></span></div>
+      <div class="ring ring-groom"></div>
+      <span class="ring-spark"></span>
+    </div>
   </div>
 </div>
 <audio id="audio" preload="none" loop><source src="Zhar-zhar.mp3.mp3" type="audio/mpeg"></audio>
