@@ -22,9 +22,7 @@
   padding: 0;
 }
 
-html {
-  scroll-behavior: smooth;
-}
+html { scroll-behavior: smooth; }
 
 body {
   background: var(--cream);
@@ -54,13 +52,9 @@ section {
   font-weight: normal;
 }
 
-h1, h2, h3 {
-  font-weight: normal;
-}
+h1, h2, h3 { font-weight: normal; }
 
-p {
-  line-height: 1.7;
-}
+p { line-height: 1.7; }
 
 /* КОНВЕРТ */
 
@@ -241,9 +235,7 @@ p {
 
 /* ПРИГЛАШЕНИЕ */
 
-.invitation {
-  background: #fffaf4;
-}
+.invitation { background: #fffaf4; }
 
 .invitation h2 {
   font-size: 43px;
@@ -266,13 +258,9 @@ p {
 
 /* ДАТА */
 
-.date-section {
-  background: #f4ebe2;
-}
+.date-section { background: #f4ebe2; }
 
-.date-section h2 {
-  font-size: 45px;
-}
+.date-section h2 { font-size: 45px; }
 
 .date-number {
   font-size: clamp(65px, 15vw, 100px);
@@ -295,9 +283,7 @@ p {
 
 /* ТАЙМЕР */
 
-.countdown {
-  background: #fffaf4;
-}
+.countdown { background: #fffaf4; }
 
 .countdown h2 {
   font-size: 43px;
@@ -337,9 +323,7 @@ p {
 
 /* МЕСТО */
 
-.venue {
-  background: #f4ebe2;
-}
+.venue { background: #f4ebe2; }
 
 .venue h2 {
   font-size: 44px;
@@ -394,15 +378,11 @@ p {
   transition: .3s;
 }
 
-.map-link:hover {
-  background: #874751;
-}
+.map-link:hover { background: #874751; }
 
 /* RSVP */
 
-.rsvp {
-  background: #fffaf4;
-}
+.rsvp { background: #fffaf4; }
 
 .rsvp h2 {
   font-size: 45px;
@@ -477,9 +457,7 @@ p {
   transition: .3s;
 }
 
-.whatsapp-button:hover {
-  background: #874751;
-}
+.whatsapp-button:hover { background: #874751; }
 
 .rsvp-note {
   text-align: center;
@@ -496,9 +474,7 @@ footer {
   background: #f4ebe2;
 }
 
-footer .script {
-  font-size: 48px;
-}
+footer .script { font-size: 48px; }
 
 footer p {
   font-family: 'Montserrat', sans-serif;
@@ -548,7 +524,7 @@ footer p {
   filter: drop-shadow(0 2px 4px #b85d6840);
 }
 
-/* КНОПКА И ПЛЕЕР SPOTIFY */
+/* MP3 МУЗЫКА */
 
 .music-button {
   position: fixed;
@@ -577,32 +553,6 @@ footer p {
   }
 }
 
-#spotifyPlayer {
-  display: none;
-  position: fixed;
-  z-index: 201;
-  right: 16px;
-  bottom: 82px;
-  width: min(320px, calc(100vw - 32px));
-  height: 152px;
-  border-radius: 14px;
-  overflow: hidden;
-  box-shadow: 0 8px 30px #493b3530;
-  background: #fff;
-}
-
-#spotifyPlayer.visible {
-  display: block;
-  animation: appear .35s ease;
-}
-
-#spotifyPlayer iframe {
-  display: block;
-  width: 100%;
-  height: 152px;
-  border: 0;
-}
-
 /* ПОЯВЛЕНИЕ БЛОКОВ */
 
 .reveal {
@@ -617,30 +567,20 @@ footer p {
 }
 
 @media (max-width: 480px) {
-  section {
-    padding: 70px 18px;
-  }
+  section { padding: 70px 18px; }
 
-  .envelope {
-    transform: scale(.9);
-  }
+  .envelope { transform: scale(.9); }
 
-  .hero-names {
-    font-size: 66px;
-  }
+  .hero-names { font-size: 66px; }
 
-  .timer {
-    gap: 7px;
-  }
+  .timer { gap: 7px; }
 
   .timer-item {
     min-width: 65px;
     padding: 13px 7px;
   }
 
-  .timer-item strong {
-    font-size: 22px;
-  }
+  .timer-item strong { font-size: 22px; }
 }
 </style>
 </head>
@@ -656,6 +596,11 @@ footer p {
     <div class="envelope-text">ОТКРОЙТЕ НАШЕ ПРИГЛАШЕНИЕ</div>
   </div>
 </div>
+
+<!-- MP3-ФАЙЛ: должен лежать рядом с index.html -->
+<audio id="weddingAudio" preload="none" loop>
+  <source src="Christina-Perri-A-Thousand-Years.mp3" type="audio/mpeg">
+</audio>
 
 <!-- ГЛАВНЫЙ ЭКРАН -->
 <section class="hero">
@@ -756,7 +701,7 @@ footer p {
     </div>
     <a class="map-link"
        href="https://2gis.kz/almaty/search/Hanshaiym%20Hall"
-       target="_blank">
+       target="_blank" rel="noopener">
       ПОСМОТРЕТЬ НА КАРТЕ
     </a>
   </div>
@@ -771,7 +716,6 @@ footer p {
   </p>
 
   <div class="rsvp-box">
-
     <label class="rsvp-option">
       <input type="radio" name="attendance" value="yes"
              onchange="toggleGuests()">
@@ -830,21 +774,9 @@ footer p {
 
 <!-- КНОПКА МУЗЫКИ -->
 <button class="music-button" id="musicButton"
-        onclick="toggleMusic()" aria-label="Открыть музыкальный плеер">
+        onclick="toggleMusic()" aria-label="Включить музыку">
   ♫
 </button>
-
-<!-- ВСТРОЕННЫЙ ПЛЕЕР SPOTIFY -->
-<div id="spotifyPlayer">
-  <iframe
-    src="https://open.spotify.com/embed/track/2UxT6MB4rniAoHccm17kWB?utm_source=generator&theme=0"
-    width="100%"
-    height="152"
-    frameborder="0"
-    allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
-    loading="lazy">
-  </iframe>
-</div>
 
 <script>
 /* ОТКРЫТИЕ ПРИГЛАШЕНИЯ */
@@ -858,28 +790,38 @@ function openInvitation() {
   }, 650);
 }
 
-/* SPOTIFY — ВСТРОЕННЫЙ ПЛЕЕР */
+/* MP3-МУЗЫКА */
 
-let musicPlayerVisible = false;
+const weddingAudio = document.getElementById('weddingAudio');
+const musicButton = document.getElementById('musicButton');
 
-function toggleMusic() {
-  const player = document.getElementById('spotifyPlayer');
-  const button = document.getElementById('musicButton');
+async function toggleMusic() {
+  if (weddingAudio.paused) {
+    try {
+      await weddingAudio.play();
 
-  musicPlayerVisible = !musicPlayerVisible;
+      musicButton.classList.add('playing');
+      musicButton.innerHTML = 'Ⅱ';
+      musicButton.setAttribute('aria-label', 'Остановить музыку');
 
-  if (musicPlayerVisible) {
-    player.classList.add('visible');
-    button.classList.add('playing');
-    button.innerHTML = '×';
-    button.setAttribute('aria-label', 'Скрыть музыкальный плеер');
+    } catch (error) {
+      alert(
+        'Не удалось включить музыку. Проверьте, что файл Christina-Perri-A-Thousand-Years.mp3 загружен в GitHub рядом с index.html.'
+      );
+    }
   } else {
-    player.classList.remove('visible');
-    button.classList.remove('playing');
-    button.innerHTML = '♫';
-    button.setAttribute('aria-label', 'Открыть музыкальный плеер');
+    weddingAudio.pause();
+
+    musicButton.classList.remove('playing');
+    musicButton.innerHTML = '♫';
+    musicButton.setAttribute('aria-label', 'Включить музыку');
   }
 }
+
+weddingAudio.addEventListener('ended', () => {
+  musicButton.classList.remove('playing');
+  musicButton.innerHTML = '♫';
+});
 
 /* ОБРАТНЫЙ ОТСЧЁТ */
 
@@ -1018,3 +960,4 @@ moveRunningHeart();
 
 </body>
 </html>
+
