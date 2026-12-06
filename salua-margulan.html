@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#170d12">
-<title>Салуа × Маргулан — 03.03.2027</title>
+<title>Агила × Алымжан — 03.03.2027</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
 <style>
@@ -115,7 +115,7 @@ section{position:relative}
 <div id="opening">
   <div class="opening-lines"></div>
   <div class="opening-content">
-    <div class="opening-symbol">S<span style="font-size:.55em;color:#d4b27d">&</span>M</div>
+    <div class="opening-symbol">A<span style="font-size:.55em;color:#d4b27d">&</span>A</div>
     <div class="opening-title">Одна история.<br><i class="red">Две судьбы.</i></div>
     <div class="opening-sub mono">САЛУА И МАРГУЛАН · 03.03.2027</div>
     <button class="enter mono" onclick="enterInvitation()">ВОЙТИ В НАШУ ИСТОРИЮ <span>↗</span></button>
@@ -126,7 +126,7 @@ section{position:relative}
 <header class="hero">
   <div class="hero-left">
     <div class="eyebrow mono">THE BEGINNING OF FOREVER · 2027</div>
-    <h1>Салуа<em>Маргулан</em></h1>
+    <h1>Агила<em>Алымжан</em></h1>
     <div class="hero-cross">&</div>
     <div class="hero-date">03 / 03 / 2027</div>
     <p class="hero-note">Мы выбираем друг друга — сегодня, завтра и во все последующие дни. И будем счастливы, если вы станете частью этого момента.</p>
@@ -143,7 +143,7 @@ section{position:relative}
   <div>
     <h2>Некоторые моменты хочется <em>разделить</em> с самыми близкими.</h2>
     <p>Дорогие родные и друзья! В нашей жизни начинается новая глава — день, когда две истории станут одной. Для нас будет большой радостью видеть вас рядом, чувствовать вашу поддержку и вместе наполнить этот день теплом, улыбками и любовью.</p>
-    <div class="signature">С любовью, Салуа и Маргулан</div>
+    <div class="signature">С любовью, Агила и Алымжан</div>
   </div>
 </section>
 
@@ -203,7 +203,7 @@ section{position:relative}
 </section>
 
 <footer class="footer">
-  <div class="footer-top"><div class="footer-names">Салуа <em>&</em> Маргулан</div><div class="footer-date mono">03.03.2027<br>HANSHAIYM HALL · 18:00</div></div>
+  <div class="footer-top"><div class="footer-names">Агила <em>&</em> Алымжан</div><div class="footer-date mono">03.03.2027<br>HANSHAIYM HALL · 18:00</div></div>
   <div class="footer-bottom mono"><span>СДЕЛАНО С ЛЮБОВЬЮ</span><span>THE BEGINNING OF FOREVER ♥</span></div>
 </footer>
 
@@ -218,7 +218,7 @@ const wedding=new Date('2027-03-03T18:00:00+05:00').getTime();
 function tick(){let left=wedding-Date.now();if(left<0)left=0;document.getElementById('days').textContent=Math.floor(left/86400000);document.getElementById('hours').textContent=String(Math.floor(left/3600000)%24).padStart(2,'0');document.getElementById('minutes').textContent=String(Math.floor(left/60000)%60).padStart(2,'0');document.getElementById('seconds').textContent=String(Math.floor(left/1000)%60).padStart(2,'0')}
 tick();setInterval(tick,1000);
 function showGuests(){const v=document.querySelector('input[name="attend"]:checked');document.getElementById('guestSelect').style.display=v&&v.value==='yes'?'block':'none'}
-function sendReply(){const v=document.querySelector('input[name="attend"]:checked');if(!v){alert('Выберите, пожалуйста, вариант ответа.');return}let msg;if(v.value==='yes'){const n=Number(document.getElementById('guestNumber').value);msg='Здравствуйте! ❤️ С радостью подтверждаем присутствие на свадьбе Салуа и Маргулана 3 марта 2027 года. От нашей семьи будет '+n+' '+(n===1?'человек':n<5?'человека':'человек')+'. До встречи!'}else{msg='Здравствуйте! Спасибо за приглашение на свадьбу Салуа и Маргулана 3 марта 2027 года. К сожалению, не сможем присутствовать. Желаем вам счастья! ❤️'}window.open('https://wa.me/77760199765?text='+encodeURIComponent(msg),'_blank')}
+function sendReply(){const v=document.querySelector('input[name="attend"]:checked');if(!v){alert('Выберите, пожалуйста, вариант ответа.');return}let msg;if(v.value==='yes'){const n=Number(document.getElementById('guestNumber').value);msg='Здравствуйте! ❤️ С радостью подтверждаем присутствие на свадьбе Агила и Алымжана 3 марта 2027 года. От нашей семьи будет '+n+' '+(n===1?'человек':n<5?'человека':'человек')+'. До встречи!'}else{msg='Здравствуйте! Спасибо за приглашение на свадьбу Агила и Алымжана 3 марта 2027 года. К сожалению, не сможем присутствовать. Желаем вам счастья! ❤️'}window.open('https://wa.me/77760199765?text='+encodeURIComponent(msg),'_blank')}
 const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('show')}),{threshold:.12});
 document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
 addEventListener('scroll',()=>{const max=document.documentElement.scrollHeight-innerHeight;document.getElementById('progress').style.width=(max?scrollY/max*100:0)+'%'},{passive:true});
