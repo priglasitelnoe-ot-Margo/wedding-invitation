@@ -268,6 +268,13 @@ section{position:relative}
 @media(max-width:760px){.hero-photo-inner .art-caption span{font-size:8px}.hero-couple-photo{object-position:center 38%}}
 @media(prefers-reduced-motion:reduce){.hero-couple-photo{animation:none}}
 
+
+.guest-name{margin:0 0 24px}
+.guest-name label{display:block;color:var(--gold);margin-bottom:12px;font:10px 'DM Mono',monospace;letter-spacing:1.5px}
+.guest-name input{width:100%;box-sizing:border-box;padding:15px 16px;background:#26151d;color:var(--paper);border:1px solid #8d5969;font:14px Manrope;outline:none;transition:border-color .25s,box-shadow .25s}
+.guest-name input::placeholder{color:#927e7e}
+.guest-name input:focus{border-color:var(--gold);box-shadow:0 0 0 3px #d4b27d18}
+
 </style>
 </head>
 <body>
@@ -400,6 +407,10 @@ section{position:relative}
       <p class="rsvp-copy">Осы қуанышты күнімізге келе алатыныңызды алдын ала хабарлауыңызды сұраймыз. Әр қонағымызға лайықты дайындалуымыз үшін жауабыңыз маңызды.</p>
     </div>
     <div class="reveal">
+      <div class="guest-name">
+        <label class="mono" for="guestName">ЕСІМІҢІЗ</label>
+        <input id="guestName" type="text" autocomplete="name" placeholder="Атыңызды жазыңыз" maxlength="80">
+      </div>
       <div class="rsvp-form">
         <label class="choice"><input type="radio" name="attend" value="yes" onchange="showGuests()"><span>Иә, қуана-қуана қатысамын ❤️</span></label>
         <label class="choice"><input type="radio" name="attend" value="no" onchange="showGuests()"><span>Өкінішке қарай, келе алмаймын</span></label>
@@ -430,7 +441,7 @@ const wedding=new Date('2027-03-03T18:00:00+05:00').getTime();
 function tick(){let left=wedding-Date.now();if(left<0)left=0;document.getElementById('days').textContent=Math.floor(left/86400000);document.getElementById('hours').textContent=String(Math.floor(left/3600000)%24).padStart(2,'0');document.getElementById('minutes').textContent=String(Math.floor(left/60000)%60).padStart(2,'0');document.getElementById('seconds').textContent=String(Math.floor(left/1000)%60).padStart(2,'0')}
 tick();setInterval(tick,1000);
 function showGuests(){const v=document.querySelector('input[name="attend"]:checked');document.getElementById('guestSelect').style.display=v&&v.value==='yes'?'block':'none'}
-function sendReply(){const v=document.querySelector('input[name="attend"]:checked');if(!v){alert('Жауап нұсқасын таңдауыңызды сұраймыз.');return}let msg;if(v.value==='yes'){const n=Number(document.getElementById('guestNumber').value);msg='Сәлеметсіз бе! ❤️ Агила мен Алымжанның 2027 жылғы 3 наурыздағы үйлену тойына қуана қатысатынымызды растаймыз. Біздің отбасымыздан '+n+' '+(n===1?'адам':n<5?'адам':'адам')+'. Кездескенше!'}else{msg='Сәлеметсіз бе! Агила мен Алымжанның 2027 жылғы 3 наурыздағы үйлену тойына шақырғандарыңызға рақмет. Өкінішке қарай, қатыса алмаймыз. Сіздерге зор бақыт тілейміз! ❤️'}window.open('https://wa.me/77079262800?text='+encodeURIComponent(msg),'_blank')}
+function sendReply(){const v=document.querySelector('input[name="attend"]:checked');const name=document.getElementById('guestName').value.trim();if(!name){alert('Атыңызды жазуыңызды сұраймыз.');document.getElementById('guestName').focus();return}if(!v){alert('Жауап нұсқасын таңдауыңызды сұраймыз.');return}let msg;if(v.value==='yes'){const n=Number(document.getElementById('guestNumber').value);msg='Сәлеметсіз бе! ❤️ Менің атым: '+name+'. Агила мен Алымжанның 2027 жылғы 3 наурыздағы үйлену тойына қуана қатысатынымды растаймын. Біз '+n+' адам болып келеміз. Кездескенше!'}else{msg='Сәлеметсіз бе! Менің атым: '+name+'. Агила мен Алымжанның 2027 жылғы 3 наурыздағы үйлену тойына шақырғандарыңызға рақмет. Өкінішке қарай, қатыса алмаймын. Сіздерге зор бақыт тілеймін! ❤️'}window.open('https://wa.me/77079262800?text='+encodeURIComponent(msg),'_blank')}
 const textSelector='h2,h3,p,.section-index,.signature,.date-head .mono,.date-cell,.count-unit,.venue-card>.mono,.choice,.guest-select label,.send,.rsvp-foot,.map-button,.footer-names,.footer-date,.footer-bottom';
 const observer=new IntersectionObserver(entries=>entries.forEach(e=>{
   if(!e.isIntersecting)return;
