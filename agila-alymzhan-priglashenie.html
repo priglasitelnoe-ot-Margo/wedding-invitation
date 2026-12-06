@@ -128,6 +128,26 @@ section{position:relative}
 .music.playing:before{content:"";position:absolute;inset:-6px;border:1px solid var(--red);border-radius:50%;animation:pulse 1.8s infinite}
 @keyframes pulse{to{transform:scale(1.35);opacity:0}}
 .reveal{opacity:0;transform:translateY(35px);transition:opacity .9s,transform .9s}.reveal.show{opacity:1;transform:none}
+
+/* Нәзік мәтін анимациясы: әр бөлімдегі жазулар кезекпен көрінеді */
+@keyframes textReveal{from{opacity:0;transform:translateY(24px);filter:blur(3px)}to{opacity:1;transform:translateY(0);filter:blur(0)}}
+.reveal.show :is(h2,h3,p,.section-index,.signature,.date-head .mono,.date-cell,.count-unit,.venue-card>.mono,.choice,.guest-select label,.send,.rsvp-foot,.map-button,.footer-names,.footer-date,.footer-bottom,.date-cell span,.date-cell strong){
+  animation:textReveal .85s cubic-bezier(.2,.7,.2,1) both;
+}
+.hero-left>*{animation:textReveal 1s cubic-bezier(.2,.7,.2,1) both}
+.hero-left>.eyebrow{animation-delay:.2s}
+.hero-left>h1{animation-delay:.38s}
+.hero-left>.hero-cross{animation-delay:.52s}
+.hero-left>.hero-date{animation-delay:.66s}
+.hero-left>.hero-note{animation-delay:.8s}
+.hero-art{animation:heroArtIn 1.35s cubic-bezier(.2,.75,.25,1) .35s both}
+@keyframes heroArtIn{from{opacity:0;transform:translateY(35px) rotate(9deg) scale(.94);filter:blur(4px)}to{opacity:1;transform:translateY(0) rotate(3deg) scale(1);filter:blur(0)}}
+.opening-content>*{animation:textReveal 1s cubic-bezier(.2,.7,.2,1) both}
+.opening-content>.opening-symbol{animation-delay:.15s}
+.opening-content>.opening-title{animation-delay:.3s}
+.opening-content>.opening-sub{animation-delay:.45s}
+.opening-content>.enter{animation-delay:.6s}
+
 .floating{position:fixed;z-index:50;pointer-events:none;color:#df7184;animation:rise linear forwards;text-shadow:0 0 15px #c52e4d55}
 @keyframes rise{to{transform:translateY(-110vh) rotate(35deg);opacity:0}}
 @media(max-width:760px){
@@ -250,7 +270,16 @@ function tick(){let left=wedding-Date.now();if(left<0)left=0;document.getElement
 tick();setInterval(tick,1000);
 function showGuests(){const v=document.querySelector('input[name="attend"]:checked');document.getElementById('guestSelect').style.display=v&&v.value==='yes'?'block':'none'}
 function sendReply(){const v=document.querySelector('input[name="attend"]:checked');if(!v){alert('Жауап нұсқасын таңдауыңызды сұраймыз.');return}let msg;if(v.value==='yes'){const n=Number(document.getElementById('guestNumber').value);msg='Сәлеметсіз бе! ❤️ Агила мен Алымжанның 2027 жылғы 3 наурыздағы үйлену тойына қуана қатысатынымызды растаймыз. Біздің отбасымыздан '+n+' '+(n===1?'адам':n<5?'адам':'адам')+'. Кездескенше!'}else{msg='Сәлеметсіз бе! Агила мен Алымжанның 2027 жылғы 3 наурыздағы үйлену тойына шақырғандарыңызға рақмет. Өкінішке қарай, қатыса алмаймыз. Сіздерге зор бақыт тілейміз! ❤️'}window.open('https://wa.me/77079262800?text='+encodeURIComponent(msg),'_blank')}
-const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('show')}),{threshold:.12});
+const textSelector='h2,h3,p,.section-index,.signature,.date-head .mono,.date-cell,.count-unit,.venue-card>.mono,.choice,.guest-select label,.send,.rsvp-foot,.map-button,.footer-names,.footer-date,.footer-bottom';
+const observer=new IntersectionObserver(entries=>entries.forEach(e=>{
+  if(!e.isIntersecting)return;
+  const section=e.target;
+  section.classList.add('show');
+  section.querySelectorAll(textSelector).forEach((node,i)=>{
+    node.style.animationDelay=Math.min(i*.11,.77)+'s';
+  });
+  observer.unobserve(section);
+}),{threshold:.12});
 document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
 addEventListener('scroll',()=>{const max=document.documentElement.scrollHeight-innerHeight;document.getElementById('progress').style.width=(max?scrollY/max*100:0)+'%'},{passive:true});
 function floatHeart(){const h=document.createElement('span');h.className='floating';h.textContent=Math.random()>.5?'♥':'✦';h.style.left=Math.random()*100+'vw';h.style.bottom='-25px';h.style.fontSize=(10+Math.random()*15)+'px';h.style.animationDuration=(10+Math.random()*8)+'s';document.body.appendChild(h);setTimeout(()=>h.remove(),19000)}
