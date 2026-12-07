@@ -3,8 +3,10 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Агила & Алымжан | 03.03.2027</title>
+<meta name="theme-color" content="#fffaf7">
+<meta name="description" content="Агила мен Алымжанның үйлену тойына шақыру. 03.03.2027, сағат 18:00.">
 
 <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
 
@@ -582,57 +584,132 @@ footer p {
 
   .timer-item strong { font-size: 22px; }
 }
+
+/* НОВАЯ ГЛАВНАЯ ОБЛОЖКА — КАЗАХСКАЯ СВАДЕБНАЯ ЭСТЕТИКА */
+.hero{
+  min-height:100svh;height:100svh;padding:0;display:grid;place-items:center;
+  background:#fffaf7;overflow:hidden;position:relative;
+}
+.cover-shell{
+  width:100%;max-width:620px;height:100%;min-height:620px;position:relative;
+  overflow:hidden;background:linear-gradient(180deg,#fff 0%,#fffaf7 100%);
+  isolation:isolate;
+}
+.cover-photo{
+  position:absolute;inset:0 0 auto;height:66%;display:grid;grid-template-columns:1fr 1fr;
+  overflow:hidden;z-index:0;
+}
+.cover-photo img{
+  width:100%;height:100%;object-fit:cover;display:block;filter:saturate(.82) contrast(1.02);
+}
+.cover-photo img:first-child{object-position:center 35%}
+.cover-photo img:last-child{object-position:center 30%}
+.cover-photo:after{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(180deg,transparent 47%,#fffaf7 99%),
+             linear-gradient(90deg,#fffaf71a 0%,transparent 15%,transparent 85%,#fffaf71a 100%);
+  pointer-events:none;
+}
+.cover-soft-glow{
+  position:absolute;z-index:1;top:46%;left:0;right:0;height:24%;
+  background:linear-gradient(180deg,transparent,#fffaf7 82%);
+  pointer-events:none;
+}
+.cover-content{
+  position:absolute;z-index:3;left:0;right:0;bottom:5.2%;text-align:center;
+  padding:0 24px;color:#64152e;
+}
+.cover-kicker{
+  font:9px 'Montserrat',sans-serif;letter-spacing:4px;text-transform:uppercase;
+  color:#b18b65;margin-bottom:12px;
+}
+.cover-monogram{
+  position:relative;font:italic clamp(90px,23vw,142px)/.72 'Great Vibes',cursive;
+  color:#8c2946;opacity:.12;letter-spacing:-9px;margin:0 auto -5px;
+  text-shadow:0 3px 18px #8c294611;
+}
+.cover-names{
+  font:clamp(48px,12vw,76px)/.98 'Great Vibes',cursive;
+  color:#741b39;text-shadow:0 2px 12px #fff8;margin:0 auto 17px;
+}
+.cover-names span{display:block}
+.cover-amp{font:italic 24px 'Cormorant Garamond',serif;color:#bd9a67;margin:0 0 1px}
+.cover-event{
+  font:9px 'Montserrat',sans-serif;letter-spacing:3.4px;color:#9b795e;
+  text-transform:uppercase;margin-top:8px;
+}
+.cover-date{
+  font:11px 'Montserrat',sans-serif;letter-spacing:3px;color:#8c6c58;margin-top:15px;
+}
+.cover-flower{
+  position:absolute;z-index:2;pointer-events:none;color:#d9a9ad;opacity:.38;
+  filter:blur(.15px);line-height:1;text-shadow:0 4px 20px #b8798330;
+}
+.cover-flower.left{left:-22px;bottom:9%;font-size:clamp(115px,30vw,190px);transform:rotate(-24deg)}
+.cover-flower.right{right:-25px;bottom:12%;font-size:clamp(105px,28vw,175px);transform:rotate(18deg);color:#e4c1bf;opacity:.48}
+.cover-flower.small-left{left:13px;bottom:34%;font-size:48px;opacity:.24}
+.cover-flower.small-right{right:10px;bottom:31%;font-size:55px;opacity:.26}
+.cover-ornament{
+  position:absolute;z-index:3;left:50%;bottom:3.1%;transform:translateX(-50%);
+  width:92px;height:1px;background:linear-gradient(90deg,transparent,#c4a16e,transparent);
+}
+.cover-ornament:after{
+  content:"✧";position:absolute;left:50%;top:50%;transform:translate(-50%,-54%);
+  color:#b99868;background:#fffaf7;padding:0 10px;font-size:14px;
+}
+.cover-scroll{
+  position:absolute;z-index:4;bottom:1.1%;left:0;right:0;text-align:center;
+  color:#b79b84;font:8px 'Montserrat',sans-serif;letter-spacing:2.5px;
+  animation:coverPulse 2.5s ease-in-out infinite;
+}
+@keyframes coverPulse{0%,100%{opacity:.45;transform:translateY(0)}50%{opacity:.9;transform:translateY(3px)}}
+@media(min-width:700px){
+  .cover-shell{box-shadow:0 0 70px #6d3a2b12}
+  .cover-photo img:first-child{object-position:center 30%}
+}
+@media(max-height:700px){
+  .cover-content{bottom:4%}
+  .cover-names{font-size:clamp(42px,10vw,62px);margin-bottom:10px}
+  .cover-monogram{font-size:100px}
+  .cover-date{margin-top:10px}
+  .cover-photo{height:63%}
+}
+@media(prefers-reduced-motion:reduce){.cover-scroll{animation:none}}
+
 </style>
 </head>
 
 <body>
 
-<!-- КОНВЕРТ -->
-<div id="intro">
-  <div class="envelope-wrap" onclick="openInvitation()">
-    <div class="envelope">
-      <div class="envelope-heart">♥</div>
-    </div>
-    <div class="envelope-text">ОТКРОЙТЕ НАШЕ ПРИГЛАШЕНИЕ</div>
-  </div>
-</div>
+
 
 <!-- MP3-ФАЙЛ: должен лежать рядом с index.html -->
 <audio id="weddingAudio" preload="none" loop>
   <source src="Christina-Perri-A-Thousand-Years.mp3.mp3" type="audio/mpeg">
 </audio>
 
-<!-- ГЛАВНЫЙ ЭКРАН -->
+<!-- БАСТЫ БЕТ — ЖҰПТЫҢ СУРЕТТЕРІМЕН ӘСЕМ МҰҚАБА -->
 <section class="hero">
-  <div class="hero-top">ПРИГЛАШЕНИЕ НА СВАДЬБУ</div>
-
-  <svg class="couple-art" viewBox="0 0 300 220" xmlns="http://www.w3.org/2000/svg">
-    <path d="M60 210 C55 155 78 125 112 122 C145 119 153 158 150 210"
-      fill="#d8b9a5" opacity=".7"/>
-    <path d="M240 210 C245 155 222 125 188 122 C155 119 147 158 150 210"
-      fill="#b77b80" opacity=".65"/>
-    <circle cx="112" cy="72" r="30" fill="#d5a98e"/>
-    <circle cx="188" cy="72" r="30" fill="#d5a98e"/>
-    <path d="M81 70 Q76 22 117 30 Q145 35 142 83 Q126 53 103 51 Q93 68 81 70"
-      fill="#493b35"/>
-    <path d="M158 77 Q155 25 194 28 Q224 34 219 76 Q204 52 184 49 Q173 70 158 77"
-      fill="#493b35"/>
-    <path d="M143 110 Q150 119 157 110" fill="none" stroke="#a65d66" stroke-width="2"/>
-    <path d="M145 105 Q150 100 155 105" fill="none" stroke="#a65d66" stroke-width="2"/>
-    <path d="M150 100 C137 87 126 104 150 121 C174 104 163 87 150 100"
-      fill="#a65d66"/>
-    <path d="M90 139 Q110 125 130 145" fill="none" stroke="#fffaf4" stroke-width="3"/>
-    <path d="M170 145 Q190 125 210 139" fill="none" stroke="#fffaf4" stroke-width="3"/>
-  </svg>
-
-  <div class="hero-names">Агила</div>
-  <div class="hero-amp">&</div>
-  <div class="hero-names">Алымжан</div>
-
-  <div class="hero-date">03 • 03 • 2027</div>
-  <div class="hero-subtitle">День нашей любви</div>
-
-  <div class="scroll-hint">ЛИСТАЙТЕ ВНИЗ ↓</div>
+  <div class="cover-shell">
+    <div class="cover-photo" aria-label="Агила мен Алымжанның портреттері">
+      <img src="agila-photo.jpg.JPG" alt="Қалыңдық Агила">
+      <img src="alymzhan.jpg.JPG" alt="Күйеу жігіт Алымжан">
+    </div>
+    <div class="cover-soft-glow"></div>
+    <div class="cover-flower left" aria-hidden="true">✿</div>
+    <div class="cover-flower right" aria-hidden="true">❀</div>
+    <div class="cover-flower small-left" aria-hidden="true">✽</div>
+    <div class="cover-flower small-right" aria-hidden="true">✿</div>
+    <div class="cover-content">
+      <div class="cover-kicker">Екі жүрек · Бір тағдыр</div>
+      <div class="cover-monogram" aria-hidden="true">А&nbsp;А</div>
+      <h1 class="cover-names"><span>Агила</span><span class="cover-amp">&amp;</span><span>Алымжан</span></h1>
+      <div class="cover-event">Үйлену тойына шақыру</div>
+      <div class="cover-date">03 · 03 · 2027 &nbsp; | &nbsp; 18:00</div>
+    </div>
+    <div class="cover-ornament"></div>
+    <div class="cover-scroll">ТӨМЕНГЕ ЖЫЛЖЫҢЫЗ ↓</div>
+  </div>
 </section>
 
 <!-- ПРИГЛАШЕНИЕ -->
