@@ -133,22 +133,119 @@ body{perspective:1200px}
 @media(max-width:600px){.hero-inner{animation:heroFloat 9s ease-in-out infinite}.photo-wrap{transform:none}.door{width:50%}.door:before{inset:14px}.intro-content p{letter-spacing:.12em}.cinema-intro:before{inset:12px}}
 @media(prefers-reduced-motion:reduce){.hero-inner,.hero h1,.hero h2,.hero p,.hero .kicker,.hero .seal,.ornament svg,.open-btn,.date-card,.music,.dust,.intro-stars{animation:none!important}.fade{filter:none;transition:none}}
 
+
+/* ЕЛЕГАНТТІ ҚЫЗ ҰЗАТУ МҰҚАБАСЫ */
+.page{max-width:760px}
+.hero#top{
+ min-height:100svh;height:100svh;padding:0;display:block;position:relative;overflow:hidden;
+ color:var(--wine);background:#fffaf7;isolation:isolate;
+}
+.hero#top:before,.hero#top:after{display:none}
+.hero#top .cover-photo{
+ position:absolute;inset:0 0 auto;height:66%;display:grid;grid-template-columns:1fr 1fr;
+ overflow:hidden;z-index:0;background:#e9d9d2;
+}
+.hero#top .cover-photo img{
+ display:block;width:100%;height:100%;min-width:0;object-fit:cover;
+ filter:saturate(.86) contrast(1.02);opacity:0;transform:scale(1.08);
+ transition:opacity 1.6s ease,transform 2.4s cubic-bezier(.2,.75,.2,1);
+}
+.hero#top .cover-photo img:first-child{object-position:center 28%}
+.hero#top .cover-photo img:last-child{object-position:center 24%}
+.hero#top.cover-active .cover-photo img{opacity:1;transform:scale(1)}
+.hero#top .cover-photo:after{
+ content:"";position:absolute;inset:0;pointer-events:none;
+ background:linear-gradient(180deg,#210a1020 0%,transparent 28%,#fffaf700 57%,#fffaf7 100%);
+}
+.hero#top .cover-fade{
+ position:absolute;z-index:1;left:0;right:0;top:48%;height:25%;
+ background:linear-gradient(180deg,transparent 0%,#fffaf7 88%);pointer-events:none;
+}
+.hero#top .cover-flower{
+ position:absolute;z-index:2;pointer-events:none;line-height:1;
+ color:#d8a7ad;opacity:0;filter:drop-shadow(0 8px 18px #b7787a20);
+ transition:opacity 1.4s ease .9s,transform 1.8s cubic-bezier(.2,.8,.2,1);
+}
+.hero#top .cover-flower.left{left:-25px;bottom:8%;font-size:clamp(120px,32vw,205px);transform:translateX(-35px) rotate(-24deg)}
+.hero#top .cover-flower.right{right:-28px;bottom:12%;font-size:clamp(112px,29vw,190px);color:#e3c0c0;transform:translateX(35px) rotate(20deg)}
+.hero#top.cover-active .cover-flower{opacity:.46;transform:translateX(0) rotate(-15deg)}
+.hero#top.cover-active .cover-flower.right{transform:translateX(0) rotate(15deg);opacity:.5}
+.hero#top .cover-content{
+ position:absolute;z-index:4;left:0;right:0;bottom:5.8%;text-align:center;padding:0 24px;
+ transform:translateY(54px);opacity:0;filter:blur(9px);
+}
+.hero#top.cover-active .cover-content{animation:coverTextRise 1.8s cubic-bezier(.18,.75,.2,1) .45s forwards}
+.hero#top .cover-kicker{
+ color:#ad8b68;font:9px 'Georgia',serif;letter-spacing:.28em;text-transform:uppercase;margin-bottom:8px;
+}
+.hero#top .cover-monogram{
+ font:italic clamp(74px,20vw,126px)/.72 'Georgia',serif;color:#8a2946;opacity:.13;
+ letter-spacing:-.12em;margin:0 auto -4px;padding-right:.12em;
+}
+.hero#top .cover-name{
+ font:italic clamp(50px,13vw,82px)/.92 'Georgia',serif;color:#741b39;
+ text-shadow:0 2px 15px #fff9;margin:0 auto 15px;font-weight:400;
+}
+.hero#top .cover-event{
+ font:10px 'Georgia',serif;letter-spacing:.32em;text-transform:uppercase;color:#946c50;margin-top:10px;
+}
+.hero#top .cover-date{
+ font:11px 'Georgia',serif;letter-spacing:.24em;color:#9a795e;margin-top:13px;
+}
+.hero#top .cover-rule{
+ width:100px;height:1px;margin:19px auto 0;
+ background:linear-gradient(90deg,transparent,#c5a16d,transparent);position:relative;
+}
+.hero#top .cover-rule:after{content:"✧";position:absolute;left:50%;top:50%;transform:translate(-50%,-55%);padding:0 10px;background:#fffaf7;color:#b99868}
+.hero#top .cover-scroll{
+ position:absolute;z-index:5;bottom:1.4%;left:0;right:0;text-align:center;
+ color:#b69a80;font:8px 'Georgia',serif;letter-spacing:.25em;opacity:0;
+}
+.hero#top.cover-active .cover-scroll{animation:coverHint 2.4s ease 2s infinite}
+@keyframes coverTextRise{
+ 0%{opacity:0;transform:translateY(54px);filter:blur(9px)}
+ 65%{opacity:1;filter:blur(0);transform:translateY(-5px)}
+ 100%{opacity:1;transform:translateY(0);filter:blur(0)}
+}
+@keyframes coverHint{0%,100%{opacity:.35;transform:translateY(0)}50%{opacity:.85;transform:translateY(4px)}}
+@media(max-height:700px){
+ .hero#top .cover-photo{height:63%}
+ .hero#top .cover-content{bottom:4%}
+ .hero#top .cover-name{font-size:clamp(44px,10vw,65px);margin-bottom:9px}
+ .hero#top .cover-monogram{font-size:90px}
+ .hero#top .cover-date{margin-top:8px}
+ .hero#top .cover-rule{margin-top:12px}
+}
+@media(prefers-reduced-motion:reduce){
+ .hero#top .cover-photo img{opacity:1;transform:none;transition:none}
+ .hero#top .cover-content{opacity:1;filter:none;transform:none}
+ .hero#top.cover-active .cover-content{animation:none}
+ .hero#top .cover-flower{opacity:.4;transform:none}
+ .hero#top .cover-scroll{animation:none;opacity:.6}
+}
+
 </style>
 </head>
 <body>
 <div class="cinema-intro" id="cinemaIntro" role="dialog" aria-label="Қыз ұзату шақыруын ашу"><div class="intro-stars"></div><div class="door left"></div><div class="door right"></div><div class="intro-content"><div class="mini-seal">❋</div><div class="kicker">Салтанатты шақыру</div><h2>Агила</h2><p>ҚЫЗ ҰЗАТУ • 07.07.2027</p><button class="intro-open" id="introOpen">ШАҚЫРУДЫ АШУ ✦</button></div></div>
 <main class="page">
 <section class="hero" id="top">
- <div class="hero-inner">
-  <div class="kicker">Ақ босаға • Қыз ұзату</div>
-  <div class="ornament"><svg viewBox="0 0 300 44" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 22h82c18 0 19-16 34-16 11 0 13 12 30 16-17 4-19 16-30 16-15 0-16-16-34-16M296 22h-82c-18 0-19-16-34-16-11 0-13 12-30 16 17 4 19 16 30 16 15 0 16-16 34-16"/><path d="M150 3c-15 9-15 29 0 38 15-9 15-29 0-38Z"/><circle cx="150" cy="22" r="5"/><path d="M98 22l-8-8-8 8 8 8 8-8Zm104 0 8-8 8 8-8 8-8-8Z"/></svg></div>
-  <div class="seal">❋</div>
-  <h1>Агила</h1>
-  <h2>Қыз ұзату</h2>
-  <p>Қызымыздың ақ босаға аттап, жаңа өмірге қадам басар қуанышты күнінде ақ дастарханымыздың қадірлі қонағы болуға шақырамыз!</p>
-  <div class="ornament"><svg viewBox="0 0 300 44" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 22h292M135 22c0-16 30-16 30 0s-30 16-30 0Zm15-18v36M120 22l-12-12-12 12 12 12 12-12Zm60 0 12-12 12 12-12 12-12-12Z"/></svg></div>
-  <button class="open-btn" onclick="document.getElementById('invitation').scrollIntoView({behavior:'smooth'})">ШАҚЫРУДЫ АШУ</button>
+ <div class="cover-photo" aria-label="Агила мен Алымжанның суреттері">
+  <img src="https://raw.githubusercontent.com/priglasitelnoe-ot-Margo/wedding-invitation/main/agila-photo.jpg.JPG" alt="Агила" fetchpriority="high" decoding="async">
+  <img src="https://raw.githubusercontent.com/priglasitelnoe-ot-Margo/wedding-invitation/main/alymzhan.jpg.JPG" alt="Алымжан" fetchpriority="high" decoding="async">
  </div>
+ <div class="cover-fade"></div>
+ <div class="cover-flower left" aria-hidden="true">✿</div>
+ <div class="cover-flower right" aria-hidden="true">❀</div>
+ <div class="cover-content">
+  <div class="cover-kicker">Ақ босаға • Ақ тілек</div>
+  <div class="cover-monogram" aria-hidden="true">А</div>
+  <h1 class="cover-name">Агила</h1>
+  <div class="cover-event">Қыз ұзату</div>
+  <div class="cover-date">07 · 07 · 2027 &nbsp; | &nbsp; 18:00</div>
+  <div class="cover-rule"></div>
+ </div>
+ <div class="cover-scroll">ТӨМЕНГЕ ЖЫЛЖЫҢЫЗ ↓</div>
 </section>
 <section class="section fade" id="invitation">
  <div class="smallcap">Құрметті ағайын-туыс, құда-жекжат, дос-жаран!</div>
@@ -207,7 +304,7 @@ body{perspective:1200px}
 <script>
 // Elegant cinematic entrance: ceremonial doors open on the visitor's tap.
 const intro=document.getElementById('cinemaIntro');
-document.getElementById('introOpen').addEventListener('click',()=>{intro.classList.add('opening');setTimeout(()=>{intro.classList.add('gone');intro.setAttribute('aria-hidden','true')},2100)});
+document.getElementById('introOpen').addEventListener('click',()=>{intro.classList.add('opening');setTimeout(()=>{intro.classList.add('gone');intro.setAttribute('aria-hidden','true');document.getElementById('top').classList.add('cover-active')},2100)});
 // Lightweight golden dust motes; capped for smooth mobile performance.
 if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){const count=window.innerWidth<600?12:22;for(let i=0;i<count;i++){const p=document.createElement('i');p.className='dust';p.style.left=(Math.random()*100)+'vw';p.style.bottom=(-Math.random()*100)+'px';p.style.setProperty('--dur',(9+Math.random()*12)+'s');p.style.setProperty('--drift',((Math.random()-.5)*100)+'px');p.style.animationDelay=(-Math.random()*18)+'s';document.body.appendChild(p)}}
 // Subtle pointer parallax on the hero, disabled on touch screens.
