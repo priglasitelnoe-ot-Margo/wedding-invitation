@@ -710,6 +710,27 @@ body{perspective:1200px}
   .intro-bloom{width:165px !important}
 }
 
+
+/* Falling rose petals: layered translucent surfaces with 3D tumble */
+.rose-petal{
+ position:absolute;z-index:6;top:-14vh;left:var(--x);width:var(--w);height:calc(var(--w)*1.48);
+ pointer-events:none;opacity:0;perspective:500px;
+ animation:rosePetalFall var(--duration) cubic-bezier(.35,.05,.65,.95) var(--delay) infinite;
+ will-change:transform,opacity;
+}
+.rose-petal svg{width:100%;height:100%;overflow:visible;filter:drop-shadow(2px 5px 5px #4d10252b)}
+.rose-petal .petal-shape{stroke:#8d263e;stroke-opacity:.34;stroke-width:1}
+.rose-petal .petal-vein{fill:none;stroke:#fff0e8;stroke-opacity:.62;stroke-width:1.15;stroke-linecap:round}
+@keyframes rosePetalFall{
+ 0%{opacity:0;transform:translate3d(0,-8vh,0) rotateX(0deg) rotateY(0deg) rotateZ(0deg) scale(.78)}
+ 9%{opacity:.94}
+ 48%{opacity:.88;transform:translate3d(var(--sway),48vh,0) rotateX(210deg) rotateY(250deg) rotateZ(170deg) scale(1)}
+ 88%{opacity:.82}
+ 100%{opacity:0;transform:translate3d(calc(var(--sway)*-.7),118vh,0) rotateX(520deg) rotateY(610deg) rotateZ(390deg) scale(.72)}
+}
+.kazakh-intro.opening .rose-petal{animation-play-state:paused;opacity:0;transition:opacity .35s}
+@media(prefers-reduced-motion:reduce){.rose-petal{display:none!important}}
+
 </style>
 </head>
 <body>
@@ -796,7 +817,28 @@ body{perspective:1200px}
 <audio id="music" loop preload="none"><source src="https://raw.githubusercontent.com/priglasitelnoe-ot-Margo/wedding-invitation/main/Zhar-zhar.mp3.mp3" type="audio/mpeg"></audio>
 <script>
 // Қазақы кіріспе: өрнекті бұтақтар екі жаққа ашылып, ішкі шақыруды көрсетеді.
+
 const intro=document.getElementById('kazakhIntro');
+// Soft rose petals drift across the welcome screen with a slow 3D tumble.
+if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+ const petalColors=[
+  ['#fff0ee','#e7a5b2','#a83f5b','#70243d'],
+  ['#ffe9e8','#d97891','#a83252','#681d36'],
+  ['#fff5ef','#efb9bf','#c35d76','#812a45']
+ ];
+ for(let i=0;i<19;i++){
+  const colors=petalColors[i%petalColors.length],p=document.createElement('div');
+  p.className='rose-petal';
+  p.style.setProperty('--x',(Math.random()*100)+'%');
+  p.style.setProperty('--w',(17+Math.random()*20)+'px');
+  p.style.setProperty('--duration',(7+Math.random()*6)+'s');
+  p.style.setProperty('--delay',(-Math.random()*12)+'s');
+  p.style.setProperty('--sway',((Math.random()-.5)*42)+'vw');
+  p.innerHTML='<svg viewBox="0 0 70 110" aria-hidden="true"><defs><linearGradient id="rp'+i+'" x1="0" y1="0" x2="1" y2="1"><stop stop-color="'+colors[0]+'"/><stop offset=".32" stop-color="'+colors[1]+'"/><stop offset=".72" stop-color="'+colors[2]+'"/><stop offset="1" stop-color="'+colors[3]+'"/></linearGradient><linearGradient id="shine'+i+'" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#fff" stop-opacity=".7"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#5d102c" stop-opacity=".25"/></linearGradient></defs><path class="petal-shape" fill="url(#rp'+i+')" d="M35 106C21 88 3 61 5 35 7 13 24 3 35 4 49 2 65 16 65 37 66 63 49 89 35 106Z"/><path fill="url(#shine'+i+')" d="M35 106C21 88 3 61 5 35 7 13 24 3 35 4 49 2 65 16 65 37 66 63 49 89 35 106Z"/><path class="petal-vein" d="M35 101C34 72 33 39 35 9M34 64C24 52 17 41 13 29M36 70C47 56 55 43 59 29"/></svg>';
+  intro.appendChild(p);
+ }
+}
+
 document.getElementById('introOpen').addEventListener('click',()=>{
  intro.classList.add('opening');
  setTimeout(()=>{intro.classList.add('gone');intro.setAttribute('aria-hidden','true');window.scrollTo({top:0,behavior:'smooth'});},1250);
