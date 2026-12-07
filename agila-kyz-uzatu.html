@@ -648,6 +648,68 @@ body{perspective:1200px}
 }
 @media(prefers-reduced-motion:reduce){.intro-bloom{animation:none!important;opacity:.9;transform:none}}
 
+
+/* FINAL MOBILE COVER REFINEMENT: compact layout + dimensional flowers */
+.kazakh-intro{
+  justify-content:flex-start;
+  padding-top:max(18px,env(safe-area-inset-top));
+  padding-bottom:max(14px,env(safe-area-inset-bottom));
+}
+.intro-photo-wrap{
+  top:0 !important;
+  height:55svh !important;
+  min-height:0 !important;
+}
+.intro-bride{object-position:center 20% !important}
+.intro-copy{
+  top:53.5svh !important;
+  z-index:7 !important;
+}
+.intro-copy h1{
+  font-size:clamp(70px,17vw,106px) !important;
+  line-height:.82 !important;
+}
+.intro-monogram{margin-bottom:2px !important}
+.intro-event{margin-top:9px !important}
+.intro-date{margin-top:8px !important}
+.intro-open{
+  top:77.5svh !important;
+  z-index:8 !important;
+  min-width:min(270px,78vw) !important;
+  padding:14px 24px !important;
+}
+.intro-foot{bottom:max(8px,env(safe-area-inset-bottom)) !important}
+.intro-bloom{
+  top:57svh !important;
+  bottom:auto !important;
+  width:min(31vw,178px) !important;
+  max-height:28svh;
+  z-index:5 !important;
+  opacity:0;
+  filter:drop-shadow(0 9px 12px #55202b38) drop-shadow(0 2px 3px #fff8) !important;
+}
+.intro-bloom.left{left:-25px !important}
+.intro-bloom.right{right:-25px !important;width:min(29vw,166px) !important}
+.intro-bloom svg{filter:drop-shadow(inset 0 0 10px #fff8)}
+/* Layered highlights create a fuller, petal-like 3D impression */
+.intro-bloom svg ellipse{
+  stroke-width:1.5;
+  paint-order:stroke fill;
+}
+@media(max-height:740px){
+  .intro-photo-wrap{height:52svh !important}
+  .intro-copy{top:51svh !important}
+  .intro-copy h1{font-size:clamp(64px,16vw,92px) !important}
+  .intro-open{top:77svh !important;padding:12px 20px !important}
+  .intro-bloom{top:56svh !important;width:min(27vw,145px) !important}
+  .intro-bloom.right{width:min(25vw,136px) !important}
+}
+@media(min-width:700px){
+  .intro-photo-wrap{height:55svh !important}
+  .intro-copy{top:54svh !important}
+  .intro-bloom{width:165px !important}
+}
+
 </style>
 </head>
 <body>
