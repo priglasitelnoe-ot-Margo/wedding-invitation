@@ -224,28 +224,53 @@ body{perspective:1200px}
  .hero#top .cover-scroll{animation:none;opacity:.6}
 }
 
+
+/* Қазақы салтанатты кіріспе: қалыңдық портреті және ашылатын өрнекті бұтақтар */
+.kazakh-intro{position:fixed;inset:0;z-index:1000;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;padding:30px 22px max(28px,env(safe-area-inset-bottom));text-align:center;color:#f4e4bd;background:radial-gradient(ellipse at 50% 34%,#74303b 0%,#4b101b 52%,#21070e 100%);transition:opacity 1.1s ease,visibility 1.1s ease}
+.kazakh-intro:before{content:"";position:absolute;inset:15px;border:1px solid #d6b36d88;outline:1px solid #d6b36d33;outline-offset:6px;pointer-events:none}
+.kazakh-intro:after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.22;background-image:radial-gradient(#f4dfad 1px,transparent 1.5px);background-size:48px 48px;mask-image:linear-gradient(180deg,#000,transparent 85%)}
+.intro-grain{position:absolute;inset:0;background:repeating-linear-gradient(45deg,transparent 0 24px,#e6c77b08 25px 26px,transparent 27px 48px);pointer-events:none}
+.intro-frame{position:absolute;top:6%;left:50%;width:min(76vw,340px);height:min(78vw,340px);border:1px solid #d8b87988;border-radius:48% 48% 8px 8px;transform:translateX(-50%) scale(.88);opacity:0;animation:introFrameIn 1.4s ease .2s forwards;box-shadow:0 0 0 8px #d8b8790b,0 0 35px #e0c17a18}
+.intro-topline{position:relative;z-index:4;font:10px Georgia,serif;letter-spacing:.25em;color:#e7cf9c;margin:0 0 15px;opacity:0;animation:introRise .9s ease .3s forwards}
+.intro-topline span{color:#d7b36d;padding:0 8px}
+.intro-photo-wrap{position:relative;z-index:2;width:min(61vw,270px);height:min(61vw,270px);margin:0 auto 14px;border-radius:50%;padding:7px;border:1px solid #d9b96f;box-shadow:0 0 0 7px #d9b96f17,0 18px 45px #14050a66;opacity:0;transform:scale(.82) translateY(20px);animation:introPortraitIn 1.35s cubic-bezier(.2,.8,.2,1) .45s forwards}
+.intro-photo-halo{position:absolute;inset:-12px;border:1px solid #d8b87966;border-radius:50%;animation:haloPulse 4s ease-in-out infinite}
+.intro-bride{display:block;width:100%;height:100%;object-fit:cover;object-position:center 25%;border-radius:50%;border:3px solid #f3e4c4}
+.intro-branch{position:absolute;z-index:3;top:15%;width:min(34vw,180px);height:55%;opacity:0;pointer-events:none;filter:drop-shadow(0 5px 12px #0b0306aa)}
+.intro-branch svg{width:100%;height:100%;overflow:visible}
+.branch-left{left:-5px;transform:translateX(-70px) rotate(-18deg);transform-origin:bottom left;animation:branchUnfurlLeft 1.65s cubic-bezier(.18,.75,.2,1) .45s forwards}
+.branch-right{right:-5px;transform:translateX(70px) rotate(18deg);transform-origin:bottom right;animation:branchUnfurlRight 1.65s cubic-bezier(.18,.75,.2,1) .55s forwards}
+.intro-copy{position:relative;z-index:4;margin-top:4px;opacity:0;animation:introRise 1.2s ease 1s forwards}
+.intro-monogram{font:italic 42px Georgia,serif;color:#d8b87955;line-height:.8;margin-bottom:2px}
+.intro-copy h1{font:italic clamp(48px,12vw,70px)/1 Georgia,serif;font-weight:400;margin:0;color:#f6e8c8;text-shadow:0 4px 22px #12040a88}
+.intro-event{margin-top:10px;font:12px Georgia,serif;letter-spacing:.32em;color:#e2c58a;text-transform:uppercase}
+.intro-date{margin-top:13px;font:10px Georgia,serif;letter-spacing:.18em;color:#e8d7b3}
+.intro-open{position:relative;z-index:5;overflow:hidden;display:flex;align-items:center;justify-content:center;gap:13px;margin:25px auto 0;padding:14px 25px;min-width:230px;border:1px solid #e0c17a;background:linear-gradient(135deg,#f1dfb4,#c39a53);color:#42111b;font:11px Georgia,serif;letter-spacing:.17em;box-shadow:0 8px 28px #10030888, inset 0 0 0 3px #fff4d655;cursor:pointer;opacity:0;animation:introRise .9s ease 1.65s forwards}
+.intro-open:before{content:"";position:absolute;top:-20%;bottom:-20%;left:-45%;width:35%;transform:skewX(-25deg);background:#fff9d999;animation:buttonSweep 3.8s ease-in-out 2.5s infinite}
+.intro-open b{font-size:18px;font-weight:400}
+.intro-foot{position:absolute;z-index:4;bottom:max(25px,env(safe-area-inset-bottom));font:8px Georgia,serif;letter-spacing:.22em;color:#d5b77f99;opacity:0;animation:introRise .8s ease 1.9s forwards}
+.kazakh-intro.opening .branch-left{animation:branchOpenLeft 1.2s ease-in forwards}
+.kazakh-intro.opening .branch-right{animation:branchOpenRight 1.2s ease-in forwards}
+.kazakh-intro.opening .intro-photo-wrap{animation:portraitLift .8s ease forwards}
+.kazakh-intro.opening .intro-copy,.kazakh-intro.opening .intro-open,.kazakh-intro.opening .intro-foot{opacity:0;transition:opacity .45s ease}
+.kazakh-intro.gone{opacity:0;visibility:hidden;pointer-events:none}
+@keyframes introRise{from{opacity:0;transform:translateY(24px);filter:blur(7px)}to{opacity:1;transform:translateY(0);filter:blur(0)}}
+@keyframes introFrameIn{to{opacity:1;transform:translateX(-50%) scale(1)}}
+@keyframes introPortraitIn{to{opacity:1;transform:scale(1) translateY(0)}}
+@keyframes haloPulse{0%,100%{transform:scale(1);opacity:.45}50%{transform:scale(1.06);opacity:.9}}
+@keyframes branchUnfurlLeft{0%{opacity:0;transform:translateX(-70px) rotate(-18deg)}100%{opacity:.95;transform:translateX(0) rotate(0)}}
+@keyframes branchUnfurlRight{0%{opacity:0;transform:translateX(70px) rotate(18deg)}100%{opacity:.95;transform:translateX(0) rotate(0)}}
+@keyframes branchOpenLeft{to{opacity:0;transform:translateX(-110px) rotate(-38deg)}}
+@keyframes branchOpenRight{to{opacity:0;transform:translateX(110px) rotate(38deg)}}
+@keyframes portraitLift{to{opacity:0;transform:scale(1.08) translateY(-24px);filter:blur(5px)}}
+@keyframes buttonSweep{0%,65%{left:-45%}100%{left:145%}}
+@media(max-height:700px){.intro-photo-wrap{width:min(46vh,220px);height:min(46vh,220px)}.intro-frame{width:min(58vh,285px);height:min(58vh,285px)}.intro-branch{height:48%;top:12%}.intro-open{margin-top:16px}.intro-topline{margin-bottom:8px}}
+@media(prefers-reduced-motion:reduce){.kazakh-intro *{animation-duration:.01ms!important;animation-delay:0ms!important}.kazakh-intro .intro-copy,.kazakh-intro .intro-open,.kazakh-intro .intro-foot{opacity:1}.kazakh-intro .intro-photo-wrap{opacity:1;transform:none}.kazakh-intro .intro-branch{opacity:.8;transform:none}}
+
 </style>
 </head>
 <body>
 <main class="page">
-<section class="hero" id="top">
- <div class="cover-photo" aria-label="Агила мен Алымжанның суреттері">
-  <img src="https://raw.githubusercontent.com/priglasitelnoe-ot-Margo/wedding-invitation/main/agila-photo.jpg.JPG" alt="Агила" fetchpriority="high" decoding="async">
-  <img src="https://raw.githubusercontent.com/priglasitelnoe-ot-Margo/wedding-invitation/main/alymzhan.jpg.JPG" alt="Алымжан" fetchpriority="high" decoding="async">
- </div>
- <div class="cover-fade"></div>
- <div class="cover-flower left" aria-hidden="true">✿</div>
- <div class="cover-flower right" aria-hidden="true">❀</div>
- <div class="cover-content">
-  <div class="cover-kicker">Ақ босаға • Ақ тілек</div>
-  <div class="cover-monogram" aria-hidden="true">А</div>
-  <h1 class="cover-name">Агила</h1>
-  <div class="cover-event">Қыз ұзату</div>
-  <div class="cover-date">07 · 07 · 2027 &nbsp; | &nbsp; 18:00</div>
-  <div class="cover-rule"></div>
- </div>
- <div class="cover-scroll">ТӨМЕНГЕ ЖЫЛЖЫҢЫЗ ↓</div>
-</section>
 <section class="section fade" id="invitation">
  <div class="smallcap">Құрметті ағайын-туыс, құда-жекжат, дос-жаран!</div>
  <div class="ornament"><svg viewBox="0 0 300 44" fill="none" stroke="#b48b4a" stroke-width="1.5"><path d="M5 22h290M150 3c-20 10-20 28 0 38 20-10 20-28 0-38Z"/><path d="M120 22l-12-12-12 12 12 12 12-12m60 0 12-12 12 12-12 12-12-12"/></svg></div>
@@ -300,8 +325,12 @@ body{perspective:1200px}
 <button class="music" id="musicBtn" aria-label="Музыканы қосу">♫</button>
 <audio id="music" loop preload="none"><source src="https://raw.githubusercontent.com/priglasitelnoe-ot-Margo/wedding-invitation/main/Zhar-zhar.mp3.mp3" type="audio/mpeg"></audio>
 <script>
-// The photo-and-title cover is now the opening screen; reveal it immediately on page load.
-requestAnimationFrame(()=>document.getElementById('top').classList.add('cover-active'));
+// Қазақы кіріспе: өрнекті бұтақтар екі жаққа ашылып, ішкі шақыруды көрсетеді.
+const intro=document.getElementById('kazakhIntro');
+document.getElementById('introOpen').addEventListener('click',()=>{
+ intro.classList.add('opening');
+ setTimeout(()=>{intro.classList.add('gone');intro.setAttribute('aria-hidden','true');window.scrollTo({top:0,behavior:'smooth'});},1250);
+});
 // Lightweight golden dust motes; capped for smooth mobile performance.
 if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){const count=window.innerWidth<600?12:22;for(let i=0;i<count;i++){const p=document.createElement('i');p.className='dust';p.style.left=(Math.random()*100)+'vw';p.style.bottom=(-Math.random()*100)+'px';p.style.setProperty('--dur',(9+Math.random()*12)+'s');p.style.setProperty('--drift',((Math.random()-.5)*100)+'px');p.style.animationDelay=(-Math.random()*18)+'s';document.body.appendChild(p)}}
 // Subtle pointer parallax on the hero, disabled on touch screens.
