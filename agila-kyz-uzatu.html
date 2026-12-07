@@ -23,7 +23,11 @@ button,input,select{font:inherit}
 .hero-frame{position:absolute;inset:18px;border:1px solid #e5d5ad9c;pointer-events:none}
 .hero-frame:before,.hero-frame:after{content:"✧";position:absolute;color:var(--gold-light);font-size:20px;top:-12px;background:var(--green);padding:0 8px}
 .hero-frame:before{left:18px}.hero-frame:after{right:18px}
-.hero-copy{position:relative;z-index:1;width:min(100%,560px);animation:rise 1.2s ease both}
+.hero-copy{position:relative;z-index:1;width:min(100%,560px);animation:rise 1.2s ease both;padding:22px 16px 20px;background:rgba(13,37,29,.34);border-top:1px solid rgba(229,213,173,.55);border-bottom:1px solid rgba(229,213,173,.42);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px);box-shadow:0 8px 32px rgba(0,0,0,.12)}
+.hero-copy:before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(110deg,transparent 20%,rgba(255,244,214,.11) 48%,transparent 72%);background-size:220% 100%;animation:panelShimmer 6s ease-in-out infinite}
+.eyebrow,.hero h1,.hero h2,.hero-date,.scroll-hint{background:linear-gradient(100deg,#fff8e8 12%,#e7c98e 32%,#fffdf5 50%,#d9bc80 68%,#fff8e8 88%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:textShimmer 5.5s ease-in-out infinite}
+.hero h1{text-shadow:0 3px 18px rgba(0,0,0,.28);-webkit-text-fill-color:transparent}
+.hero h2,.hero-date,.scroll-hint{text-shadow:0 2px 12px rgba(0,0,0,.28)}
 .eyebrow{font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:var(--gold-light)}
 .hero h1{font:clamp(76px,17vw,124px)/.9 'Great Vibes',cursive;font-weight:400;margin:18px 0 8px;color:#fff7e8;text-shadow:0 4px 24px #07181170}
 .hero h2{font:500 15px Manrope,sans-serif;letter-spacing:.32em;margin:0;color:#f1dfb8}
@@ -75,9 +79,8 @@ button,input,select{font:inherit}
 .music{position:fixed;right:16px;bottom:16px;z-index:10;width:46px;height:46px;border:1px solid var(--gold);border-radius:50%;background:var(--green);color:#f5e5bd;font-size:18px;box-shadow:0 5px 18px #10282040;cursor:pointer}
 .fade{opacity:0;transform:translateY(22px);transition:opacity .8s ease,transform .8s ease}
 .fade.show{opacity:1;transform:none}
-@keyframes rise{from{opacity:0;transform:translateY(25px)}to{opacity:1;transform:none}}
-@media(max-width:480px){.hero{min-height:90svh;padding-bottom:48px}.section{padding:58px 23px}.section p{font-size:19px}.gallery{gap:9px}.gallery figure{padding:5px}.gallery img{height:clamp(190px,58vw,255px)}.unit{min-width:64px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.fade{opacity:1;transform:none;transition:none}.hero-copy{animation:none}}
+@keyframes rise{from{opacity:0;transform:translateY(25px)}to{opacity:1;transform:none}}\n@keyframes textShimmer{0%,100%{background-position:100% 50%}50%{background-position:0% 50%}}\n@keyframes panelShimmer{0%,100%{background-position:120% 0}50%{background-position:-20% 0}}\n@media(max-width:480px){.hero{min-height:90svh;padding-bottom:48px}.section{padding:58px 23px}.section p{font-size:19px}.gallery{gap:9px}.gallery figure{padding:5px}.gallery img{height:clamp(190px,58vw,255px)}.unit{min-width:64px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.fade{opacity:1;transform:none;transition:none}.hero-copy,.eyebrow,.hero h1,.hero h2,.hero-date,.scroll-hint,.hero-copy:before{animation:none}}
 </style>
 </head>
 <body>
