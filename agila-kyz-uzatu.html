@@ -267,6 +267,154 @@ body{perspective:1200px}
 @media(max-height:700px){.intro-photo-wrap{width:min(46vh,220px);height:min(46vh,220px)}.intro-frame{width:min(58vh,285px);height:min(58vh,285px)}.intro-branch{height:48%;top:12%}.intro-open{margin-top:16px}.intro-topline{margin-bottom:8px}}
 @media(prefers-reduced-motion:reduce){.kazakh-intro *{animation-duration:.01ms!important;animation-delay:0ms!important}.kazakh-intro .intro-copy,.kazakh-intro .intro-open,.kazakh-intro .intro-foot{opacity:1}.kazakh-intro .intro-photo-wrap{opacity:1;transform:none}.kazakh-intro .intro-branch{opacity:.8;transform:none}}
 
+
+/* Редизайн обложки: крупный портрет и мягкое растворение в молочном фоне */
+.kazakh-intro{
+  justify-content:flex-start;
+  padding:0;
+  color:#641d2c;
+  background:linear-gradient(180deg,#fff 0%,#fbf5f1 68%,#f7eee9 100%);
+}
+.kazakh-intro:before{
+  inset:12px;
+  border:1px solid #c6a15b88;
+  outline:1px solid #c6a15b33;
+  outline-offset:5px;
+  z-index:8;
+}
+.kazakh-intro:after{
+  opacity:.75;
+  background:
+    radial-gradient(ellipse at 0% 92%,#e9b8c2a8 0 4%,transparent 18%),
+    radial-gradient(ellipse at 100% 90%,#e9b8c2a8 0 4%,transparent 18%),
+    radial-gradient(ellipse at 8% 100%,#f3d7d9 0 7%,transparent 23%),
+    radial-gradient(ellipse at 92% 100%,#f3d7d9 0 7%,transparent 23%),
+    linear-gradient(180deg,transparent 45%,#fff 78%,#fbf5f1 100%);
+  pointer-events:none;
+}
+.intro-grain{display:none}
+.intro-frame{display:none}
+.intro-photo-wrap{
+  position:absolute;
+  z-index:1;
+  top:0;left:50%;
+  transform:translateX(-50%) scale(1.025);
+  width:100%;
+  max-width:760px;
+  height:66svh;
+  min-height:390px;
+  margin:0;
+  padding:0;
+  border:0;
+  border-radius:0;
+  opacity:0;
+  box-shadow:none;
+  animation:editorialPhotoIn 1.5s cubic-bezier(.2,.75,.2,1) .12s forwards;
+  -webkit-mask-image:linear-gradient(to bottom,#000 0%,#000 70%,transparent 100%);
+  mask-image:linear-gradient(to bottom,#000 0%,#000 70%,transparent 100%);
+}
+.intro-photo-halo{display:none}
+.intro-bride{
+  width:100%;height:100%;
+  object-fit:cover;
+  object-position:center 24%;
+  border:0;border-radius:0;
+  filter:saturate(.92) contrast(1.02);
+}
+.intro-topline{
+  position:absolute;
+  top:max(27px,env(safe-area-inset-top));
+  left:0;right:0;
+  z-index:7;
+  margin:0;
+  color:#fff5e4;
+  text-shadow:0 2px 14px #260b12b0;
+  font-size:10px;
+  letter-spacing:.32em;
+}
+.intro-branch{
+  z-index:6;
+  top:8%;
+  width:min(25vw,180px);
+  height:53%;
+  filter:drop-shadow(0 4px 8px #2a101522);
+}
+.branch-left{left:-3px}
+.branch-right{right:-3px}
+.intro-branch svg{opacity:.9}
+.intro-copy{
+  position:absolute;
+  z-index:7;
+  left:12px;right:12px;
+  bottom:clamp(145px,18svh,190px);
+  margin:0;
+  color:#641d2c;
+  text-shadow:none;
+  animation:introRise 1.25s ease .85s forwards;
+}
+.intro-monogram{
+  font:italic 31px Georgia,serif;
+  color:#b28b52;
+  line-height:1;
+  margin-bottom:8px;
+}
+.intro-copy h1{
+  font-family:'Snell Roundhand','Brush Script MT','Segoe Script',cursive;
+  font-size:clamp(66px,17vw,104px);
+  line-height:.9;
+  color:#741f32;
+  text-shadow:0 3px 0 #fff8,0 8px 22px #8e52601c;
+}
+.intro-event{
+  margin-top:13px;
+  color:#8c5e4c;
+  font-size:13px;
+  letter-spacing:.42em;
+}
+.intro-date{
+  margin-top:17px;
+  color:#987447;
+  font-size:11px;
+  letter-spacing:.22em;
+}
+.intro-open{
+  position:absolute;
+  z-index:9;
+  bottom:max(54px,calc(env(safe-area-inset-bottom) + 43px));
+  left:50%;
+  transform:translateX(-50%);
+  margin:0;
+  min-width:250px;
+  padding:16px 27px;
+  border:1px solid #b58d4f;
+  border-radius:0;
+  background:linear-gradient(120deg,#f7e8c8,#d8b66e 52%,#f2dfb7);
+  box-shadow:0 9px 25px #6e35401c,inset 0 0 0 3px #fff8;
+  color:#5a1c2b;
+  letter-spacing:.2em;
+}
+.intro-foot{
+  z-index:9;
+  bottom:max(19px,env(safe-area-inset-bottom));
+  color:#9c8066;
+  font-size:8px;
+}
+@keyframes editorialPhotoIn{
+  0%{opacity:0;transform:translateX(-50%) scale(1.055);filter:blur(8px)}
+  100%{opacity:1;transform:translateX(-50%) scale(1);filter:blur(0)}
+}
+.kazakh-intro.opening .intro-photo-wrap{animation:portraitLift .85s ease forwards}
+.kazakh-intro.opening .intro-copy{opacity:0;transition:opacity .4s ease}
+@media(max-height:700px){
+  .intro-photo-wrap{height:62svh;min-height:320px}
+  .intro-copy{bottom:clamp(120px,16svh,155px)}
+  .intro-open{bottom:max(48px,calc(env(safe-area-inset-bottom) + 37px));padding:13px 22px}
+  .intro-branch{height:47%;top:7%}
+}
+@media(min-width:700px){
+  .intro-photo-wrap{height:66svh}
+}
+
 </style>
 </head>
 <body>
