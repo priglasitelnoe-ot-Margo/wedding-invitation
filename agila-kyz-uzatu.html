@@ -540,6 +540,46 @@ body{perspective:1200px}
   .intro-branch{top:53svh;height:36svh}
 }
 
+
+/* Кнопка открытия — ниже, изящнее и с национальным акцентом */
+.intro-open{
+  top:86svh;
+  min-width:270px;
+  padding:17px 30px;
+  gap:15px;
+  border:1px solid #b38b50;
+  background:linear-gradient(120deg,#fff8e9 0%,#ead19a 48%,#f8ebcd 100%);
+  color:#652238;
+  box-shadow:0 10px 25px #67334318,inset 0 0 0 3px #fff9;
+  font-size:11px;
+  letter-spacing:.23em;
+  transition:transform .3s ease,box-shadow .3s ease;
+}
+.intro-open:before{
+  content:"";
+  position:absolute;
+  inset:4px;
+  border:1px solid #b38b5066;
+  pointer-events:none;
+}
+.intro-open:after{
+  content:"";
+  position:absolute;
+  left:14px;right:14px;top:50%;
+  height:1px;
+  background:linear-gradient(90deg,transparent,#fff9,transparent);
+  opacity:.7;
+  pointer-events:none;
+}
+.intro-open b{
+  font-size:19px;
+  color:#9a713c;
+}
+.intro-open:active{transform:translateX(-50%) scale(.97)}
+@media(max-height:700px){
+  .intro-open{top:85svh;padding:14px 25px;min-width:250px}
+}
+
 </style>
 </head>
 <body>
