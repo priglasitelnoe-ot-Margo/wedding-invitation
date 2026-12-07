@@ -346,7 +346,7 @@ body{perspective:1200px}
   position:absolute;
   z-index:7;
   left:12px;right:12px;
-  bottom:clamp(145px,18svh,190px);
+  bottom:clamp(250px,37svh,330px);
   margin:0;
   color:#641d2c;
   text-shadow:none;
@@ -360,7 +360,7 @@ body{perspective:1200px}
 }
 .intro-copy h1{
   font-family:'Snell Roundhand','Brush Script MT','Segoe Script',cursive;
-  font-size:clamp(66px,17vw,104px);
+  font-size:clamp(72px,19vw,112px);
   line-height:.9;
   color:#741f32;
   text-shadow:0 3px 0 #fff8,0 8px 22px #8e52601c;
@@ -380,12 +380,13 @@ body{perspective:1200px}
 .intro-open{
   position:absolute;
   z-index:9;
-  bottom:max(54px,calc(env(safe-area-inset-bottom) + 43px));
+  bottom:clamp(165px,25svh,230px);
   left:50%;
   transform:translateX(-50%);
   margin:0;
-  min-width:250px;
-  padding:16px 27px;
+  min-width:270px;
+  padding:18px 29px;
+  font-size:12px;
   border:1px solid #b58d4f;
   border-radius:0;
   background:linear-gradient(120deg,#f7e8c8,#d8b66e 52%,#f2dfb7);
@@ -408,8 +409,8 @@ body{perspective:1200px}
 .kazakh-intro.opening .intro-copy{opacity:0;transition:opacity .4s ease}
 @media(max-height:700px){
   .intro-photo-wrap{height:62svh;min-height:320px}
-  .intro-copy{bottom:clamp(120px,16svh,155px)}
-  .intro-open{bottom:max(48px,calc(env(safe-area-inset-bottom) + 37px));padding:13px 22px}
+  .intro-copy{bottom:clamp(230px,40svh,285px)}
+  .intro-open{bottom:clamp(150px,28svh,195px);padding:15px 24px;min-width:260px}
   .intro-branch{height:47%;top:7%}
 }
 @media(min-width:700px){
