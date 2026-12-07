@@ -590,6 +590,23 @@ body{perspective:1200px}
   transform:translateX(-50%);
 }
 .intro-open:active{transform:translateX(-50%) scale(.97)}
+
+/* Keep the opening button centered even while its entrance animation runs.
+   The previous introRise animation replaced translateX(-50%) with translateY(). */
+@keyframes introButtonCenterRise{
+  from{opacity:0;transform:translateX(-50%) translateY(24px);filter:blur(7px)}
+  to{opacity:1;transform:translateX(-50%) translateY(0);filter:blur(0)}
+}
+.intro-open{
+  position:absolute !important;
+  left:50% !important;
+  right:auto !important;
+  margin:0 !important;
+  transform:translateX(-50%);
+  animation:introButtonCenterRise .9s ease 1.65s forwards !important;
+}
+.intro-open:active{transform:translateX(-50%) scale(.97)}
+
 </style>
 </head>
 <body>
