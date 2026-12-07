@@ -125,7 +125,21 @@ a{color:inherit}
  <h2>Той өтетін орын</h2>
  <div class="venue-card"><div class="venue-name">Hanshaiym Hall</div><p>Бесағаш ауылы,<br>Райымбек батыр көшесі, 145а</p></div>
  <a class="map-link" href="https://2gis.kz/almaty/search/Hanshaiym%20Hall" target="_blank" rel="noopener">2GIS — МАРШРУТТЫ АШУ</a>
- <a class="map-link" href="https://wa.me/77072924295?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%9F%D0%BE%D0%B4%D1%82%D0%B2%D0%B5%D1%80%D0%B6%D0%B4%D0%B0%D1%8E%20%D0%BF%D1%80%D0%B8%D1%81%D1%83%D1%82%D1%81%D1%82%D0%B2%D0%B8%D0%B5%20%D0%BD%D0%B0%20%D1%81%D0%B2%D0%B0%D0%B4%D1%8C%D0%B1%D0%B5%20%D0%90%D0%B9%D1%82%D0%B6%D0%B0%D0%BD%D0%B0%20%D0%B8%20%D0%95%D0%BB%D1%8C%D0%BD%D1%83%D1%80%D1%8B%203%20%D0%BC%D0%B0%D1%80%D1%82%D0%B0%202027%20%D0%B3%D0%BE%D0%B4%D0%B0." target="_blank" rel="noopener">WHATSAPP — ПОДТВЕРДИТЬ ПРИСУТСТВИЕ</a>
+ <section class="section soft fade" id="rsvp">
+  <div class="kicker">Ваш ответ очень важен для нас</div>
+  <h2>Подтвердите присутствие</h2>
+  <p>Пожалуйста, сообщите нам, сможете ли вы разделить с нами этот особенный день</p>
+  <form id="rsvpForm" class="venue-card" style="text-align:left">
+   <label for="guestName" style="display:block;font-size:12px;letter-spacing:.08em;margin-bottom:8px;color:#6e6048">Ваше имя</label>
+   <input id="guestName" name="name" required autocomplete="name" placeholder="Введите ваше имя" style="width:100%;padding:14px;border:1px solid #cbb88e;background:#fffdf8;font:15px Manrope,sans-serif;color:#303a32;margin-bottom:18px">
+   <fieldset style="border:0;padding:0;margin:0">
+    <legend style="font-size:12px;letter-spacing:.08em;margin-bottom:12px;color:#6e6048">Сможете ли вы прийти?</legend>
+    <label style="display:flex;gap:10px;align-items:center;padding:12px;border:1px solid #cbb88e;margin-bottom:9px;background:#fffdf8;font-size:14px"><input type="radio" name="attendance" value="Да, обязательно буду" required> Да, обязательно буду</label>
+    <label style="display:flex;gap:10px;align-items:center;padding:12px;border:1px solid #cbb88e;background:#fffdf8;font-size:14px"><input type="radio" name="attendance" value="К сожалению, не смогу прийти"> К сожалению, не смогу прийти</label>
+   </fieldset>
+   <button type="submit" class="map-link" style="width:100%;font-family:Manrope,sans-serif;cursor:pointer">ОТПРАВИТЬ ОТВЕТ В WHATSAPP</button>
+  </form>
+ </section>
  <p>Сіздерді ақ дастарханымыздың қадірлі қонағы болуға шақырамыз!</p>
 </section>
 <footer class="footer">
@@ -150,6 +164,14 @@ window.addEventListener('load',()=>{startMusic()},{once:true});
 function firstGesture(){if(!playing)startMusic();window.removeEventListener('pointerdown',firstGesture,true);window.removeEventListener('keydown',firstGesture,true)}
 window.addEventListener('pointerdown',firstGesture,true);window.addEventListener('keydown',firstGesture,true);
 musicBtn.addEventListener('click',()=>playing?stopMusic():startMusic());
+document.getElementById('rsvpForm').addEventListener('submit',function(e){
+ e.preventDefault();
+ const name=document.getElementById('guestName').value.trim();
+ const attendance=new FormData(this).get('attendance');
+ if(!name||!attendance)return;
+ const message='Здравствуйте! Это '+name+'. '+attendance+'. Приглашение на свадьбу Айтжана и Ельнуры, 3 марта 2027 года.';
+ window.open('https://wa.me/77072924295?text='+encodeURIComponent(message),'_blank','noopener');
+});
 </script>
 </body>
 </html>
