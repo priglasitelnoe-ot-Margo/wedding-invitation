@@ -346,7 +346,8 @@ body{perspective:1200px}
   position:absolute;
   z-index:7;
   left:12px;right:12px;
-  bottom:clamp(250px,37svh,330px);
+  top:29svh;
+  bottom:auto;
   margin:0;
   color:#641d2c;
   text-shadow:none;
@@ -380,7 +381,8 @@ body{perspective:1200px}
 .intro-open{
   position:absolute;
   z-index:9;
-  bottom:clamp(165px,25svh,230px);
+  top:50svh;
+  bottom:auto;
   left:50%;
   transform:translateX(-50%);
   margin:0;
@@ -409,8 +411,8 @@ body{perspective:1200px}
 .kazakh-intro.opening .intro-copy{opacity:0;transition:opacity .4s ease}
 @media(max-height:700px){
   .intro-photo-wrap{height:62svh;min-height:320px}
-  .intro-copy{bottom:clamp(230px,40svh,285px)}
-  .intro-open{bottom:clamp(150px,28svh,195px);padding:15px 24px;min-width:260px}
+  .intro-copy{top:25svh;bottom:auto}
+  .intro-open{top:49svh;bottom:auto;padding:15px 24px;min-width:260px}
   .intro-branch{height:47%;top:7%}
 }
 @media(min-width:700px){
