@@ -694,6 +694,54 @@ footer p {
   .cover-event{font-size:10px;letter-spacing:3px}
 }
 
+
+/* КАЗАХСКИЙ ҰЛТТЫҚ ОЮ-ӨРНЕК НА ОБЛОЖКЕ */
+.cover-shell{isolation:isolate}
+.cover-shell:before{
+ content:"";position:absolute;z-index:8;inset:13px;
+ border:1px solid #b8945e;pointer-events:none;
+ box-shadow:inset 0 0 0 4px #fffaf766,inset 0 0 0 6px #b8945e55;
+}
+.cover-shell:after{
+ content:"";position:absolute;z-index:8;inset:22px;
+ border:1px solid #c8a87566;pointer-events:none;
+}
+.kazakh-ornament{
+ position:absolute;z-index:9;left:30px;right:30px;height:48px;
+ color:#b58a4e;pointer-events:none;opacity:.95;
+ filter:drop-shadow(0 2px 5px #fff9);
+}
+.kazakh-ornament.top{top:28px}
+.kazakh-ornament.bottom{bottom:27px;transform:rotate(180deg)}
+.kazakh-ornament svg{width:100%;height:100%;overflow:visible}
+.kazakh-ornament path,.kazakh-ornament circle{
+ fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;
+}
+.kazakh-ornament .filled{fill:currentColor;stroke:none}
+.kazakh-corner{
+ position:absolute;z-index:9;width:94px;height:94px;color:#b58a4e;
+ pointer-events:none;opacity:.9;filter:drop-shadow(0 2px 5px #fff8)
+}
+.kazakh-corner svg{width:100%;height:100%}
+.kazakh-corner path{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.kazakh-corner.tl{top:28px;left:25px}
+.kazakh-corner.tr{top:28px;right:25px;transform:scaleX(-1)}
+.kazakh-corner.bl{bottom:28px;left:25px;transform:scaleY(-1)}
+.kazakh-corner.br{bottom:28px;right:25px;transform:scale(-1)}
+.cover-scroll{z-index:10}
+@media(max-width:480px){
+ .cover-shell:before{inset:10px}
+ .cover-shell:after{inset:17px}
+ .kazakh-ornament{left:34px;right:34px;height:35px}
+ .kazakh-ornament.top{top:22px}
+ .kazakh-ornament.bottom{bottom:21px}
+ .kazakh-corner{width:66px;height:66px}
+ .kazakh-corner.tl{top:20px;left:18px}
+ .kazakh-corner.tr{top:20px;right:18px}
+ .kazakh-corner.bl{bottom:20px;left:18px}
+ .kazakh-corner.br{bottom:20px;right:18px}
+}
+
 </style>
 </head>
 
@@ -709,6 +757,22 @@ footer p {
 <!-- БАСТЫ БЕТ — АГИЛАНЫҢ ҚЫЗ ҰЗАТУ МҰҚАБАСЫ -->
 <section class="hero">
   <div class="cover-shell">
+    <div class="kazakh-ornament top" aria-hidden="true"><svg viewBox="0 0 360 48" preserveAspectRatio="none" aria-hidden="true">
+<path d="M0 24H38 M322 24H360 M38 24c-3-12 7-21 18-16 8 4 9 15 1 19-7 4-14-1-12-7 2-5 8-5 9-1 M322 24c3-12-7-21-18-16-8 4-9 15-1 19 7 4 14-1 12-7-2-5-8-5-9-1"/>
+<path d="M180 24c-12-19-34-20-43-7-8 12 3 25 15 19 8-4 6-14-1-14-5 0-7 6-3 9 M180 24c12-19 34-20 43-7 8 12-3 25-15 19-8-4-6-14 1-14 5 0 7 6 3 9"/>
+<path d="M137 17c-14-9-27-7-37 7 10 13 24 14 37 2 M223 17c14-9 27-7 37 7-10 13-24 14-37 2 M100 24H38 M260 24h62"/>
+<circle cx="180" cy="24" r="3.5"/><circle cx="38" cy="24" r="2"/><circle cx="322" cy="24" r="2"/>
+</svg></div>
+<div class="kazakh-ornament bottom" aria-hidden="true"><svg viewBox="0 0 360 48" preserveAspectRatio="none" aria-hidden="true">
+<path d="M0 24H38 M322 24H360 M38 24c-3-12 7-21 18-16 8 4 9 15 1 19-7 4-14-1-12-7 2-5 8-5 9-1 M322 24c3-12-7-21-18-16-8 4-9 15-1 19 7 4 14-1 12-7-2-5-8-5-9-1"/>
+<path d="M180 24c-12-19-34-20-43-7-8 12 3 25 15 19 8-4 6-14-1-14-5 0-7 6-3 9 M180 24c12-19 34-20 43-7 8 12-3 25-15 19-8-4-6-14 1-14 5 0 7 6 3 9"/>
+<path d="M137 17c-14-9-27-7-37 7 10 13 24 14 37 2 M223 17c14-9 27-7 37 7-10 13-24 14-37 2 M100 24H38 M260 24h62"/>
+<circle cx="180" cy="24" r="3.5"/><circle cx="38" cy="24" r="2"/><circle cx="322" cy="24" r="2"/>
+</svg></div>
+<div class="kazakh-corner tl" aria-hidden="true"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M5 95V28Q5 5 28 5H95 M5 58C24 58 27 43 18 35 10 28 2 37 8 44 13 49 20 44 17 40 M28 5C28 24 43 27 51 18 58 10 49 2 42 8 37 13 42 20 46 17 M16 84C34 80 43 66 39 52 26 57 20 68 16 84ZM84 16C80 34 66 43 52 39 57 26 68 20 84 16Z"/></svg></div>
+<div class="kazakh-corner tr" aria-hidden="true"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M5 95V28Q5 5 28 5H95 M5 58C24 58 27 43 18 35 10 28 2 37 8 44 13 49 20 44 17 40 M28 5C28 24 43 27 51 18 58 10 49 2 42 8 37 13 42 20 46 17 M16 84C34 80 43 66 39 52 26 57 20 68 16 84ZM84 16C80 34 66 43 52 39 57 26 68 20 84 16Z"/></svg></div>
+<div class="kazakh-corner bl" aria-hidden="true"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M5 95V28Q5 5 28 5H95 M5 58C24 58 27 43 18 35 10 28 2 37 8 44 13 49 20 44 17 40 M28 5C28 24 43 27 51 18 58 10 49 2 42 8 37 13 42 20 46 17 M16 84C34 80 43 66 39 52 26 57 20 68 16 84ZM84 16C80 34 66 43 52 39 57 26 68 20 84 16Z"/></svg></div>
+<div class="kazakh-corner br" aria-hidden="true"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M5 95V28Q5 5 28 5H95 M5 58C24 58 27 43 18 35 10 28 2 37 8 44 13 49 20 44 17 40 M28 5C28 24 43 27 51 18 58 10 49 2 42 8 37 13 42 20 46 17 M16 84C34 80 43 66 39 52 26 57 20 68 16 84ZM84 16C80 34 66 43 52 39 57 26 68 20 84 16Z"/></svg></div>
     <div class="cover-photo" aria-label="Қалыңдық Агила">
       <img src="agila-photo.jpg.JPG" alt="Қалыңдық Агила">
     </div>
