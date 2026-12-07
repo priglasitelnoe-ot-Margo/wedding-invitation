@@ -18,17 +18,19 @@ body{min-height:100vh;font-family:Georgia,serif;display:flex;justify-content:cen
 .photo img{width:100%;height:100%;object-fit:cover;object-position:center top;display:block}
 .photo:after{content:"";position:absolute;bottom:-1px;left:0;width:100%;height:39%;background:linear-gradient(to bottom,rgba(248,238,237,0) 0%,rgba(248,238,237,.52) 45%,#f8eeed 100%)}
 .content{position:relative;z-index:2;margin-top:-58px;padding:8px 20px max(38px,env(safe-area-inset-bottom));text-align:center;display:flex;flex-direction:column;align-items:center}
-.eyebrow{color:#a77c7c;font:500 10px Manrope,sans-serif;letter-spacing:2.3px;text-transform:uppercase;margin-bottom:8px}
-.name{color:#874d50;font:italic 64px/.98 'Great Vibes','Cormorant Garamond',Georgia,serif;font-weight:400;margin-bottom:4px}
-.subtitle{color:#874d50;font:500 21px 'Cormorant Garamond',Georgia,serif;letter-spacing:4px;margin-bottom:12px}
-.date{color:#9a6c6e;font:500 12px Manrope,sans-serif;letter-spacing:1.7px;margin-bottom:23px}
+.eyebrow,.name,.subtitle,.date,.bottom-text{background:linear-gradient(105deg,#874d50 0%,#b98576 22%,#e1c49a 42%,#fff0d6 50%,#c18b7d 65%,#874d50 82%,#d5ad8d 100%);background-size:250% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:softShimmer 5.5s ease-in-out infinite}
+.eyebrow{font:500 10px Manrope,sans-serif;letter-spacing:2.3px;text-transform:uppercase;margin-bottom:8px}
+.name{font:italic 64px/.98 'Great Vibes','Cormorant Garamond',Georgia,serif;font-weight:400;margin-bottom:4px}
+.subtitle{font:500 21px 'Cormorant Garamond',Georgia,serif;letter-spacing:4px;margin-bottom:12px}
+.date{font:500 12px Manrope,sans-serif;letter-spacing:1.7px;margin-bottom:23px}
 .open-btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-width:245px;padding:16px 30px;background:#874d50;color:white;text-decoration:none;border:1px solid rgba(255,255,255,.55);border-radius:40px;font:500 13px Manrope,sans-serif;letter-spacing:1px;box-shadow:0 5px 20px rgba(100,50,50,.2);transition:background .3s,transform .3s}
 .open-btn:hover{background:#693a3d;transform:translateY(-3px)}
 .open-btn:active{transform:scale(.98)}
 .open-btn span{font-size:17px}
-.bottom-text{margin-top:22px;color:#a77c7c;font:500 10px Manrope,sans-serif;letter-spacing:2.1px}
+.bottom-text{margin-top:22px;font:500 10px Manrope,sans-serif;letter-spacing:2.1px}
+@keyframes softShimmer{0%,100%{background-position:100% center}50%{background-position:0% center}}
 @media(max-height:650px){.photo{height:65svh;min-height:350px}.content{margin-top:-48px;padding-bottom:25px}.name{font-size:55px}.date{margin-bottom:16px}.bottom-text{margin-top:16px}}
-@media(prefers-reduced-motion:reduce){.open-btn{transition:none}}
+@media(prefers-reduced-motion:reduce){.open-btn{transition:none}.eyebrow,.name,.subtitle,.date,.bottom-text{animation:none;background:none;color:#874d50}.date,.bottom-text{color:#9a6c6e}}
 </style>
 </head>
 <body>
