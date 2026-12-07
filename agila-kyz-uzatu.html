@@ -419,6 +419,127 @@ body{perspective:1200px}
   .intro-photo-wrap{height:66svh}
 }
 
+
+/* Финальная композиция обложки — аккуратный центр и симметричные детали */
+.kazakh-intro{
+  background:
+    radial-gradient(ellipse at 50% 72%,#fff 0%,#fffaf8 34%,transparent 68%),
+    linear-gradient(180deg,#fff 0%,#fff 55%,#fbf3f0 100%);
+}
+.kazakh-intro:before{
+  inset:13px;
+  border-color:#c7a66d99;
+  outline-color:#c7a66d35;
+}
+.kazakh-intro:after{
+  opacity:.9;
+  background:
+    radial-gradient(ellipse at 0% 92%,#e9c3c9 0 3%,transparent 20%),
+    radial-gradient(ellipse at 100% 92%,#e9c3c9 0 3%,transparent 20%),
+    radial-gradient(ellipse at 8% 100%,#f4e0df 0 8%,transparent 24%),
+    radial-gradient(ellipse at 92% 100%,#f4e0df 0 8%,transparent 24%),
+    linear-gradient(180deg,transparent 42%,#fff 73%,#fbf3f0 100%);
+}
+.intro-photo-wrap{
+  height:62svh;
+  min-height:0;
+  -webkit-mask-image:linear-gradient(to bottom,#000 0%,#000 66%,rgba(0,0,0,.92) 76%,transparent 100%);
+  mask-image:linear-gradient(to bottom,#000 0%,#000 66%,rgba(0,0,0,.92) 76%,transparent 100%);
+}
+.intro-bride{object-position:center 22%}
+.intro-topline{
+  font-size:10px;
+  letter-spacing:.3em;
+  text-shadow:0 2px 16px #2b0c1688;
+}
+.intro-branch{
+  top:53svh;
+  height:36svh;
+  width:min(28vw,190px);
+  opacity:.88;
+  filter:drop-shadow(0 5px 10px #6d46501a);
+}
+.intro-branch svg path:first-child{stroke:#b9955c;stroke-width:2.3}
+.intro-branch svg path:last-child{stroke:#b9955c;fill:#c9a66c;fill-opacity:.16}
+.intro-copy{
+  top:62svh;
+  left:8px;right:8px;
+  max-width:540px;
+  margin:0 auto;
+  text-align:center;
+}
+.intro-monogram{
+  font-size:27px;
+  color:#bd9a62;
+  margin-bottom:5px;
+}
+.intro-copy h1{
+  font-size:clamp(76px,18vw,108px);
+  line-height:.88;
+  letter-spacing:-.035em;
+  color:#76283b;
+  text-shadow:0 2px 0 #fff,0 7px 22px #7d334018;
+}
+.intro-event{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:12px;
+  margin-top:13px;
+  color:#946b55;
+  font-size:14px;
+  letter-spacing:.34em;
+}
+.intro-event:before,.intro-event:after{
+  content:"";
+  display:block;
+  width:30px;
+  height:1px;
+  background:linear-gradient(90deg,transparent,#c5a16a);
+}
+.intro-event:after{transform:scaleX(-1)}
+.intro-date{
+  margin-top:14px;
+  color:#9b805f;
+  font-size:10px;
+  letter-spacing:.25em;
+}
+.intro-open{
+  top:83svh;
+  min-width:258px;
+  padding:15px 26px;
+  border:1px solid #b9955e;
+  background:linear-gradient(115deg,#fff5df,#e6c98d 48%,#f7e8c7);
+  box-shadow:0 7px 22px #6b354012,inset 0 0 0 3px #fff9;
+  font-size:11px;
+  letter-spacing:.22em;
+}
+.intro-open:after{
+  content:"";
+  position:absolute;
+  inset:4px;
+  border:1px solid #9d783c55;
+  pointer-events:none;
+}
+.intro-open b{font-size:17px}
+.intro-foot{
+  color:#a48b70;
+  letter-spacing:.24em;
+}
+@media(max-height:700px){
+  .intro-photo-wrap{height:59svh;min-height:0}
+  .intro-branch{top:51svh;height:37svh}
+  .intro-copy{top:60svh}
+  .intro-copy h1{font-size:clamp(64px,16vw,88px)}
+  .intro-open{top:82svh;padding:13px 22px;min-width:245px}
+  .intro-date{margin-top:10px}
+}
+@media(min-width:700px){
+  .intro-photo-wrap{height:62svh}
+  .intro-copy{top:62svh}
+  .intro-branch{top:53svh;height:36svh}
+}
+
 </style>
 </head>
 <body>
